@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvornår er den nye AI-assistent god nok til drift? | CoreAI</title>
+<meta name="description" content="Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/champion-challenger.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/champion-challenger.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/champion-challenger.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/champion-challenger.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hvornår er den nye AI-assistent god nok til drift?">
+<meta property="og:description" content="Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/champion-challenger.html">
+<meta property="og:locale" content="da_DK">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hvornår er den nye AI-assistent god nok til drift?", "description": "Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.", "inLanguage": "da", "mainEntityOfPage": "https://www.coreai.dk/da/blog/champion-challenger.html", "author": {"@type": "Person", "name": "Taras Tsarenko"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Gå til indhold</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Hovedmenu"><a href="./" hreflang="da">Blog</a><a href="../../blog/champion-challenger.html" hreflang="en" lang="en">Read in English</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
+    <p class="blog-kicker"><span>AI-evaluering</span> Taras Tsarenko</p>
+    <h1>Hvornår er den nye AI-assistent god nok til drift?</h1>
+    <p class="blog-lede">Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.</p>
+  </header>
+  <div class="blog-copy">
+<p>En ny version af en intern AI-assistent svarer hurtigere på spørgsmål
+om udlæg. Til gengæld glemmer den at fortælle medarbejderne, at udlæg
+over et bestemt beløb kræver lederens godkendelse. Ville du sætte den i
+drift? En test med korte rutinespørgsmål siger måske ja. Medarbejderne,
+der får deres udlæg afvist, er nok uenige.</p>
+<p><strong>Champion–challenger-test gør den slags afvejninger synlige
+før en udgivelse.</strong> <em>Champion</em> er den version, brugerne
+har i dag. <em>Challenger</em> er en kandidat med én foreslået ændring.
+De får de samme opgaver, og I fastlægger på forhånd, hvad der skal til,
+før kandidaten kan overtage.</p>
+<h2 id="test-det-i-faktisk-har-ændret">Test det, I faktisk har
+ændret</h2>
+<p>Versionsstyr hele løsningen, ikke kun modellen. Gem prompten,
+indstillingerne for søgning, en fast version af kilderne, værktøjernes
+rettigheder og modelindstillingerne. Hvis I vil finde ud af, hvor meget
+kontekst assistenten behøver, så ændr måden, den udvælger kontekst på.
+Hold resten fast. Ellers ved I ikke, om forskellen skyldes bedre kilder
+eller en anden model.</p>
+<p>Kør testen adskilt fra den daglige drift. Brug tidligere værktøjssvar
+eller et testmiljø, så en test ikke indsender et rigtigt udlæg.
+Sammenlign de to svar for hver situation. Hold omskrivninger og
+oversættelser af samme situation samlet, når I opdeler eksemplerne i
+udviklingssæt og sluttest. Ellers kan teamet komme til at indstille
+kandidaten efter en opgave, de allerede kender.</p>
+<h2 id="et-hurtigere-svar-kan-stadig-tabe">Et hurtigere svar kan stadig
+tabe</h2>
+<p>I eksemplet med udlæg kan I stille tre spørgsmål:</p>
+<ul>
+<li><strong>Kilder:</strong> Fandt assistenten den politik, der gjaldt
+for det rigtige kontor og på den relevante dato?</li>
+<li><strong>Svar:</strong> Fik den beløbsgrænsen for godkendelse med, og
+forklarede den næste skridt?</li>
+<li><strong>Forløb:</strong> Hvis kontoret eller beløbet manglede,
+stillede den så det ene spørgsmål, der kunne afklare sagen?</li>
+</ul>
+<p>Automatisér de entydige tjek først. Brug en fast bedømmelsesguide og
+eksempler gennemgået af mennesker til vurderinger som, om en kilde
+faktisk underbygger et svar. Se på fejl fordelt på sprog og opgavetype,
+ikke kun gennemsnittet. En kortere svartid for de langsomste
+forespørgsler opvejer ikke, at et godkendelseskrav forsvinder. Ved
+uafgjort eller et uklart resultat beholder I den nuværende version.</p>
+<h2 id="en-bestået-test-er-ikke-det-samme-som-en-udgivelse">En bestået
+test er ikke det samme som en udgivelse</h2>
+<p>Sæt præcis den pakke i drift, I testede. Kontrollér dens digitale
+fingeraftryk før aktivering, og kontrollér bagefter, hvilken version
+systemet faktisk indlæste. Start med en lille andel af nye sessioner,
+hold øje med de fejltyper, I testede for, og behold den forrige version
+klar. Et skift tilbage kan beskytte fremtidige sessioner. Det kan ikke
+trække et svar tilbage, som en bruger allerede har modtaget.</p>
+<p>Start med én ændring og én fejltype, I vil undgå. Hvis I kan
+forklare, hvad der er blevet bedre, hvad der ikke er blevet værre, og
+hvordan I skifter tilbage, har I et grundlag for at beslutte, om
+kandidaten skal i drift.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../#contact">Kontakt CoreAI</a></footer>
+</body></html>

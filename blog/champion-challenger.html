@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Is the New AI Assistant Ready to Ship? | CoreAI</title>
+<meta name="description" content="Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/blog/champion-challenger.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/champion-challenger.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/champion-challenger.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/champion-challenger.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When Is the New AI Assistant Ready to Ship?">
+<meta property="og:description" content="Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.">
+<meta property="og:url" content="https://www.coreai.dk/blog/champion-challenger.html">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../da/blog/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When Is the New AI Assistant Ready to Ship?", "description": "Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.", "inLanguage": "en", "mainEntityOfPage": "https://www.coreai.dk/blog/champion-challenger.html", "author": {"@type": "Person", "name": "Taras Tsarenko"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Main menu"><a href="../da/blog/" hreflang="da">Blog</a><a href="../da/blog/champion-challenger.html" hreflang="da" lang="da">Læs på dansk</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="../da/blog/" hreflang="da">← All articles (in Danish)</a>
+    <p class="blog-kicker"><span>AI evaluation</span> Taras Tsarenko</p>
+    <h1>When Is the New AI Assistant Ready to Ship?</h1>
+    <p class="blog-lede">Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.</p>
+  </header>
+  <div class="blog-copy">
+<p>A new version of an internal AI assistant answers expense questions
+faster. It also stops telling employees that expenses over a certain
+amount need manager approval. Would you ship it? A benchmark built
+around short, routine questions might say yes. Employees submitting the
+wrong claims would have a different answer.</p>
+<p><strong>Champion–challenger testing makes that trade-off visible
+before release.</strong> The champion is the version serving users. The
+challenger is one proposed change. Both face the same situations, and
+you decide what counts as a win before you look at the results.</p>
+<h2 id="test-the-change-you-actually-made">Test the change you actually
+made</h2>
+<p>Version the application, not just the model. Record the prompt,
+retrieval settings, source snapshot, tool permissions and model
+configuration. If you’re testing how much context the assistant needs,
+change the context selector and keep the rest fixed. Otherwise you won’t
+know whether the improvement came from better evidence or from a
+different model.</p>
+<p>Run the challenger away from live users. Replay tool responses or use
+a sandbox so a test can’t submit a real expense claim. Pair the results
+by scenario. Keep related paraphrases and translations together when you
+split development and holdout cases, so the final test is genuinely new
+to the team tuning the candidate.</p>
+<h2 id="a-faster-answer-can-still-lose">A faster answer can still
+lose</h2>
+<p>For the expense example, ask three questions:</p>
+<ul>
+<li><strong>Retrieval:</strong> Did the assistant find the policy for
+the right office and effective date?</li>
+<li><strong>Answer:</strong> Did it preserve the approval threshold and
+say what the employee should do next?</li>
+<li><strong>Workflow:</strong> If the office or amount is missing, did
+it ask the one question that resolves the uncertainty?</li>
+</ul>
+<p>Check rules you can verify automatically first. Use a rubric and
+human-reviewed examples for judgments like whether a source actually
+supports a claim. Look at failure rates by language or task, not just
+the average. If a candidate drops an approval requirement, a lower p95
+latency doesn’t earn it a pass. A tie or an inconclusive result means
+keeping the champion.</p>
+<h2 id="winning-a-test-is-not-a-deployment">Winning a test is not a
+deployment</h2>
+<p>Promote the exact package you evaluated. Verify its digest before
+activation, then check what the runtime actually loaded. Start with a
+small share of new sessions, monitor the same types of failure you
+tested for, and keep the previous version ready to restore. Switching
+versions can protect future sessions; it can’t recall an answer already
+sent.</p>
+<p>Start with one change and one failure you care about. If you can show
+why the new version is better, what didn’t get worse, and how to switch
+back, you have a release decision you can defend.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · Copenhagen</span><a href="../#contact">Contact CoreAI</a></footer>
+</body></html>
