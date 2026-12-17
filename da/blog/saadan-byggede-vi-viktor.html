@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sådan byggede vi Viktor: En AI-assistent til ukrainere i Danmark | CoreAI</title>
+<meta name="description" content="Sådan hjalp Bevar Ukraines frivillige ukrainere med at finde svar om livet i Danmark, og hvorfor menneskelig rådgivning stadig er vigtig.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/saadan-byggede-vi-viktor.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/saadan-byggede-vi-viktor.html">
+<meta property="og:title" content="Sådan byggede vi Viktor: En AI-assistent til ukrainere i Danmark">
+<meta property="og:description" content="Sådan hjalp Bevar Ukraines frivillige ukrainere med at finde svar om livet i Danmark, og hvorfor menneskelig rådgivning stadig er vigtig.">
+<meta property="og:locale" content="da_DK">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Sådan byggede vi Viktor: En AI-assistent til ukrainere i Danmark", "description": "Sådan hjalp Bevar Ukraines frivillige ukrainere med at finde svar om livet i Danmark, og hvorfor menneskelig rådgivning stadig er vigtig.", "inLanguage": "da", "mainEntityOfPage": "https://www.coreai.dk/da/blog/saadan-byggede-vi-viktor.html", "author": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#indhold">Gå til indhold</a>
+<header class="blog-header">
+  <div class="blog-shell blog-header-inner">
+    <a class="blog-brand" href="../../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+    <nav aria-label="Hovedmenu"><a href="./" >Blog</a><a href="../../#services">Ydelser</a></nav>
+  </div>
+</header>
+<main id="indhold" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./">← Alle artikler</a>
+    <p class="blog-kicker"><span>Kundecase</span> CoreAI</p>
+    <h1>Sådan byggede vi Viktor: En AI-assistent til ukrainere i Danmark</h1>
+    <p class="blog-lede">Sådan hjalp Bevar Ukraines frivillige ukrainere med at finde svar om livet i Danmark, og hvorfor menneskelig rådgivning stadig er vigtig.</p>
+  </header>
+  <div class="blog-copy"><p>Da ukrainere kom til Danmark efter Ruslands fuldskalainvasion i 2022, stod mange med de samme spørgsmål: Hvordan finder jeg en bolig? Hvordan bliver mit barn skrevet ind i skolen? Hvor kan jeg lære dansk? Svarene fandtes ofte allerede, men de lå spredt på forskellige hjemmesider og var ikke nødvendigvis tilgængelige på ukrainsk. Samtidig kunne der gå uger, før Bevar Ukraines juridiske rådgiver havde en ledig tid. <a href="https://aws.amazon.com/solutions/case-studies/bevar-ukraine-case-study/">AWS’ kundecase om Bevar Ukraine</a></p>
+<p>Det var udgangspunktet for Viktor. Vi ville ikke bygge en chatbot, der kunne svare på alt. Vi ville gøre det lettere at finde pålidelig information om livet i Danmark og give Bevar Ukraines rådgivere mere tid til de sager, der krævede deres erfaring og dømmekraft. Viktor blev udviklet af frivillige i Bevar Ukraine i samarbejde med AWS. <a href="https://aws.amazon.com/blogs/publicsector/bevar-ukraine-empowering-ukrainian-refugees-with-ai-powered-support-on-aws/">Projektets baggrund på AWS Public Sector Blog</a></p>
+<figure class="blog-flow">
+<ol aria-label="Fra spørgsmål til næste skridt"><li><b>01</b> Spørg på dit sprog</li><li><b>02</b> Find en officiel kilde</li><li><b>03</b> Svar eller vis vej til hjælp</li></ol>
+<figcaption>Illustration: Hvad en god vejledningsassistent skal hjælpe brugeren med.</figcaption></figure>
+<h2 id="spørgsmålet-kommer-før-teknologien">Spørgsmålet kommer før teknologien</h2>
+<p><strong>Tænkt eksempel:</strong> En mor skriver på ukrainsk: »Vi er lige flyttet til Danmark. Hvordan finder jeg en skole til min søn?« Hun behøver ikke vide, hvad et skoledistrikt er, eller hvilken myndighed hun skal spørge. Men assistenten bør heller ikke gætte på, hvilken skole hendes søn hører til.</p>
+<p>Et godt svar hjælper hende med det næste skridt: Det forklarer, hvad kommunen kan afklare, peger på en relevant officiel indgang og gør det tydeligt, hvilke oplysninger der mangler. Eksemplet viser, hvad et nyttigt svar kan gøre. Det er ikke en gengivelse af en virkelig samtale.</p>
+<p>Den forskel er vigtig. En sprogmodel kan skrive en sætning, der lyder sikker, uden at konklusionen er rigtig. For en familie, der prøver at forstå et ukendt system, er et efterprøveligt næste skridt mere værd end et svar, der bare lyder overbevisende.</p>
+<h2 id="kilderne-skulle-bære-svaret">Kilderne skulle bære svaret</h2>
+<p>Den første udgave brugte en sprogmodel sammen med en vidensbase. Systemet fandt relevante dokumenter til et spørgsmål og gav modellen dem som grundlag for svaret. Teknikken hedder <em>retrieval-augmented generation</em>, ofte forkortet RAG. Pointen var ikke at lære modellen alle danske regler udenad, men at give den noget konkret at slå op i. <a href="https://aws.amazon.com/blogs/machine-learning/build-a-scalable-ai-assistant-to-help-refugees-using-aws/">Den oprindelige tekniske gennemgang på AWS Machine Learning Blog</a></p>
+<p>I den senere version beskriver AWS en vidensbase med over 400 officielle danske kilder. Bevar Ukraines jurist arbejdede sammen med udviklerne om at gennemgå kilderne, og holdet testede assistenten i flere måneder før den bredere udrulning. Det er en del af arbejdet, der let forsvinder, når man kun ser chatvinduet: Nogen skal beslutte, hvilke oplysninger systemet kan bygge på, og hvor det skal være forsigtigt. <a href="https://aws.amazon.com/solutions/case-studies/bevar-ukraine-case-study/">AWS’ kundecase</a></p>
+<h2 id="et-svar-er-ikke-altid-en-afgørelse">Et svar er ikke altid en afgørelse</h2>
+<p>En assistent kan hjælpe med at forklare et begreb, finde en officiel side eller formulere spørgsmål til en rådgiver. Det er noget andet end at vurdere, hvordan en regel gælder i en bestemt families situation. Når oplysningerne mangler, eller en vurdering afhænger af den konkrete sag, kan det bedste svar være en forklaring på, hvem der kan hjælpe videre.</p>
+<p>Det er også en nyttig måde at dele arbejdet på. Rutinespørgsmål bør ikke optage al rådgivernes tid, men svære spørgsmål skal heller ikke skjules bag en chatbot. I <a href="fra-chatbot-til-ai-agenter.html">artiklen om Viktors arkitektur</a> ser vi nærmere på, hvordan man kan skelne mellem de to.</p>
+<h2 id="hvad-viktor-ændrede">Hvad Viktor ændrede</h2>
+<p>AWS rapporterede, at Viktor havde besvaret over 100.000 spørgsmål i sit første år. Det er et historisk tal fra kundecasen, ikke en aktuel tæller. Pointen er, hvad vejledningen gjorde muligt: Hvor folk før kunne vente på svar på enkle spørgsmål, kunne de få hjælp til at orientere sig med det samme. Samtidig fik Bevar Ukraines rådgiver mere tid til de komplekse sager. <a href="https://aws.amazon.com/solutions/case-studies/bevar-ukraine-case-study/">Resultater i AWS’ kundecase</a></p>
+<p>Hvis du overvejer at bygge en lignende assistent, så begynd med ét spørgsmål, der faktisk optager rådgivernes tid. Find den kilde, du selv ville bruge til at besvare det. Skriv derefter ned, hvornår svaret ikke er dækkende, og hvad brugeren skal gøre i stedet. Først dér har du noget konkret at teste.</p>
+</div>
+</article>
+<aside aria-labelledby="mere" class="blog-related"><h2 id="mere">Læs også</h2><ul><li><a href="fra-chatbot-til-ai-agenter.html">Fra chatbot til AI-agenter: Hvad vi lærte af Viktor på Amazon Bedrock</a></li><li><a href="ai-agenter-i-produktion.html">AI-agenter i produktion: En praktisk tjekliste for danske virksomheder</a></li></ul></aside>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../../#contact">Kontakt CoreAI</a></footer>
+</body>
+</html>

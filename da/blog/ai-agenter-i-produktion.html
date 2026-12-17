@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-agenter i produktion: En praktisk tjekliste for danske virksomheder | CoreAI</title>
+<meta name="description" content="Seks kontrolpunkter for danske virksomheder, der vil sætte AI-agenter i drift: fra adgang og godkendelse til test, logning og stop.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/ai-agenter-i-produktion.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/ai-agenter-i-produktion.html">
+<meta property="og:title" content="AI-agenter i produktion: En praktisk tjekliste for danske virksomheder">
+<meta property="og:description" content="Seks kontrolpunkter for danske virksomheder, der vil sætte AI-agenter i drift: fra adgang og godkendelse til test, logning og stop.">
+<meta property="og:locale" content="da_DK">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI-agenter i produktion: En praktisk tjekliste for danske virksomheder", "description": "Seks kontrolpunkter for danske virksomheder, der vil sætte AI-agenter i drift: fra adgang og godkendelse til test, logning og stop.", "inLanguage": "da", "mainEntityOfPage": "https://www.coreai.dk/da/blog/ai-agenter-i-produktion.html", "author": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#indhold">Gå til indhold</a>
+<header class="blog-header">
+  <div class="blog-shell blog-header-inner">
+    <a class="blog-brand" href="../../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+    <nav aria-label="Hovedmenu"><a href="./" >Blog</a><a href="../../#services">Ydelser</a></nav>
+  </div>
+</header>
+<main id="indhold" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./">← Alle artikler</a>
+    <p class="blog-kicker"><span>Guide</span> CoreAI</p>
+    <h1>AI-agenter i produktion: En praktisk tjekliste for danske virksomheder</h1>
+    <p class="blog-lede">Seks kontrolpunkter for danske virksomheder, der vil sætte AI-agenter i drift: fra adgang og godkendelse til test, logning og stop.</p>
+  </header>
+  <div class="blog-copy"><p>En AI-agent kan finde en afvigelse, forklare den og foreslå en rettelse. Men skal den også gennemføre rettelsen? Værdien ligger ofte i de første tre skridt, mens risikoen stiger kraftigt ved det sidste. Beslut, hvor grænsen går, før I vælger model eller begynder at integrere systemer.</p>
+<p>Tag en økonomiafdeling som eksempel. En agent kan samle dokumentationen til en afvigelse mellem en faktura og en ordre, så en controller slipper for at lede i flere systemer. Det er en god første opgave. Den behøver ikke adgang til at ændre en leverandørs bankkonto, afvise en faktura eller godkende en betaling. Brug de seks kontrolpunkter her på jeres egen arbejdsgang.</p>
+<h2 id="sæt-et-mål-for-én-arbejdsgang">1. Sæt et mål for én arbejdsgang</h2>
+<p>Undgå et mål som »AI skal gøre økonomi mere effektiv«. Vælg i stedet et trin, I kan se og måle, som at klargøre dokumentation til en afvigelse. Mål arbejdet, som det foregår nu: tid pr. sag, hvor ofte dokumentationen skal rettes, og hvornår en sag må sendes videre. Ellers ved I ikke, om agenten fjerner arbejde eller bare flytter det til kontrollen.</p>
+<h2 id="giv-kun-adgang-til-det-der-er-brug-for">2. Giv kun adgang til det, der er brug for</h2>
+<p>Start med læseadgang til et afgrænset sæt data. Giv agenten sin egen identitet, så adgang kan fjernes, uden at en medarbejders konto påvirkes. Håndhæv rettighederne i systemet, ikke kun i prompten. Hvis agenten skal læse fakturaer for én virksomhed, bør API’et ikke kunne hente en anden virksomheds bilag med samme adgang.</p>
+<h2 id="placer-godkendelsen-før-handlingen">3. Placer godkendelsen før handlingen</h2>
+<p>Gør det synligt, hvilke skridt agenten må udføre, og hvilke der kræver et menneske. Controlleren skal kunne se forslaget, kilderne og præcis, hvad der vil blive ændret. Hvis de underliggende data ændres efter godkendelsen, skal systemet genvurdere forslaget i stedet for at bruge en gammel godkendelse. Menneskelig kontrol virker kun, hvis det er muligt at sige nej og forstå konsekvensen af at sige ja.</p>
+<h2 id="test-det-der-kan-gå-galt">4. Test det, der kan gå galt</h2>
+<p>Byg et lille testsæt af realistiske, anonymiserede sager. Medtag mindst én sag med manglende bilag, én med modstridende oplysninger og én, hvor den rigtige beslutning er at stoppe. Aftal, hvad der tæller som bestået, før I kører testen. Skeln mellem et forkert forslag, som kan fanges i review, og et forsøg på at udføre en handling uden tilladelse. Det sidste bør blokere udrulning. Se også <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST’s profil for risikostyring af generativ AI</a>.</p>
+<h2 id="gør-det-muligt-at-forstå-hvad-der-skete">5. Gør det muligt at forstå, hvad der skete</h2>
+<p>Log, hvilken version der kørte, hvilke værktøjer agenten brugte, hvilke kilder den byggede på, og hvem der godkendte en ændring. Gem ikke hele fakturaer eller følsomme tekster i loggen af bekvemmelighed. Aftal, hvem der har adgang til sporene, hvor længe de skal gemmes, og hvem der bliver alarmeret ved fejl.</p>
+<h2 id="øv-jer-i-at-slukke">6. Øv jer i at slukke</h2>
+<p>Udpeg en driftsansvarlig, som kan stoppe agentens adgang og sende arbejdet tilbage til den manuelle proces. Test det, mens I stadig har få brugere. En tidligere model- eller promptversion kan genindføres, men det gør ikke en sendt e-mail eller gennemført betaling om. Planlæg derfor også, hvordan en allerede udført handling opdages og håndteres.</p>
+<p><strong>Første pilot:</strong> Kør agenten som læseassistent, mens medarbejderne arbejder som normalt. Gennemgå resultaterne med dem. Udvid først, når I kan pege på en konkret forbedring, forklare fejlene og vise, at adgang, godkendelse og stopknap virker. Hvis I får det meste af værdien uden skriveadgang, behøver I ikke give agenten mere.</p>
+<p>Se, hvordan <a href="../../case-harness.html">CoreAI arbejder med fælles rammer og kontrol for AI-agenter</a>, eller læs <a href="fra-chatbot-til-ai-agenter.html">erfaringerne fra Viktors arkitektur</a>.</p>
+</div>
+</article>
+<aside aria-labelledby="mere" class="blog-related"><h2 id="mere">Læs også</h2><ul><li><a href="saadan-byggede-vi-viktor.html">Sådan byggede vi Viktor: En AI-assistent til ukrainere i Danmark</a></li><li><a href="fra-chatbot-til-ai-agenter.html">Fra chatbot til AI-agenter: Hvad vi lærte af Viktor på Amazon Bedrock</a></li></ul></aside>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../../#contact">Kontakt CoreAI</a></footer>
+</body>
+</html>
