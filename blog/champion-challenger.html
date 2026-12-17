@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Is the New AI Assistant Ready to Ship? | CoreAI</title>
-<meta name="description" content="Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.">
+<meta name="description" content="A faster AI answer can still send someone in the wrong direction. Here’s how to test a new version before giving it to everyone.">
 <meta name="theme-color" content="#F4F4F0">
 <link rel="canonical" href="https://www.coreai.dk/blog/champion-challenger.html">
 <link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/champion-challenger.html">
@@ -12,12 +12,23 @@
 <link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/champion-challenger.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="When Is the New AI Assistant Ready to Ship?">
-<meta property="og:description" content="Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.">
+<meta property="og:description" content="A faster AI answer can still send someone in the wrong direction. Here’s how to test a new version before giving it to everyone.">
 <meta property="og:url" content="https://www.coreai.dk/blog/champion-challenger.html">
 <meta property="og:locale" content="en_GB">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../da/blog/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When Is the New AI Assistant Ready to Ship?", "description": "Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.", "inLanguage": "en", "mainEntityOfPage": "https://www.coreai.dk/blog/champion-challenger.html", "author": {"@type": "Person", "name": "Taras Tsarenko"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When Is the New AI Assistant Ready to Ship?", "description": "A faster AI answer can still send someone in the wrong direction. Here’s how to test a new version before giving it to everyone.", "inLanguage": "en", "mainEntityOfPage": "https://www.coreai.dk/blog/champion-challenger.html", "author": {"@type": "Person", "name": "Taras Tsarenko"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<style>
+.cc-figure{margin:1.55rem 0 1.8rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.cc-figure figcaption{font-weight:720;margin-bottom:.75rem}
+.cc-figure .cc-node{margin:0;padding:.65rem .8rem;background:var(--paper);min-width:0;overflow-wrap:anywhere;border:1px solid var(--rule)}
+.cc-node strong{display:block;margin-bottom:.17rem}
+.cc-figure .cc-link{margin:.14rem 0;text-align:center;line-height:1.3}
+.cc-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.cc-figure .cc-result{border-inline-start:4px solid var(--ink)}
+.cc-figure .cc-note{margin:.65rem 0 0;color:var(--muted);font-size:.92em}
+@media(max-width:480px){.cc-split{grid-template-columns:1fr}}
+</style>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body class="blog-page">
@@ -32,59 +43,50 @@
     <a class="blog-back" href="../da/blog/" hreflang="da">← All articles (in Danish)</a>
     <p class="blog-kicker"><span>AI evaluation</span> Taras Tsarenko</p>
     <h1>When Is the New AI Assistant Ready to Ship?</h1>
-    <p class="blog-lede">Use champion–challenger testing to compare AI versions, catch regressions and keep a safe path back to the previous release.</p>
+    <p class="blog-lede">A faster AI answer can still send someone in the wrong direction. Here’s how to test a new version before giving it to everyone.</p>
   </header>
   <div class="blog-copy">
-<p>A new version of an internal AI assistant answers expense questions
-faster. It also stops telling employees that expenses over a certain
-amount need manager approval. Would you ship it? A benchmark built
-around short, routine questions might say yes. Employees submitting the
-wrong claims would have a different answer.</p>
-<p><strong>Champion–challenger testing makes that trade-off visible
-before release.</strong> The champion is the version serving users. The
-challenger is one proposed change. Both face the same situations, and
-you decide what counts as a win before you look at the results.</p>
-<h2 id="test-the-change-you-actually-made">Test the change you actually
-made</h2>
-<p>Version the application, not just the model. Record the prompt,
-retrieval settings, source snapshot, tool permissions and model
-configuration. If you’re testing how much context the assistant needs,
-change the context selector and keep the rest fixed. Otherwise you won’t
-know whether the improvement came from better evidence or from a
-different model.</p>
-<p>Run the challenger away from live users. Replay tool responses or use
-a sandbox so a test can’t submit a real expense claim. Pair the results
-by scenario. Keep related paraphrases and translations together when you
-split development and holdout cases, so the final test is genuinely new
-to the team tuning the candidate.</p>
-<h2 id="a-faster-answer-can-still-lose">A faster answer can still
-lose</h2>
-<p>For the expense example, ask three questions:</p>
-<ul>
-<li><strong>Retrieval:</strong> Did the assistant find the policy for
-the right office and effective date?</li>
-<li><strong>Answer:</strong> Did it preserve the approval threshold and
-say what the employee should do next?</li>
-<li><strong>Workflow:</strong> If the office or amount is missing, did
-it ask the one question that resolves the uncertainty?</li>
-</ul>
-<p>Check rules you can verify automatically first. Use a rubric and
-human-reviewed examples for judgments like whether a source actually
-supports a claim. Look at failure rates by language or task, not just
-the average. If a candidate drops an approval requirement, a lower p95
-latency doesn’t earn it a pass. A tie or an inconclusive result means
-keeping the champion.</p>
-<h2 id="winning-a-test-is-not-a-deployment">Winning a test is not a
-deployment</h2>
-<p>Promote the exact package you evaluated. Verify its digest before
-activation, then check what the runtime actually loaded. Start with a
-small share of new sessions, monitor the same types of failure you
-tested for, and keep the previous version ready to restore. Switching
-versions can protect future sessions; it can’t recall an answer already
-sent.</p>
-<p>Start with one change and one failure you care about. If you can show
-why the new version is better, what didn’t get worse, and how to switch
-back, you have a release decision you can defend.</p>
+<p>“I paid 1,600 kroner for a hotel. Can I claim it?”</p>
+<p>Imagine your team’s AI assistant answers in half the time: “Yes, just
+upload the receipt.” There’s one problem. In this example, the policy
+says expenses over DKK 1,500 need a manager’s approval. The old
+assistant remembered. The new one didn’t.</p>
+<p><strong>That’s a reason to keep the old version.</strong> The faster
+answer would send someone down the wrong path.</p>
+<h2 id="give-both-versions-the-same-question">Give both versions the
+same question</h2>
+<p>This is the idea behind <strong>champion–challenger testing</strong>.
+The <em>champion</em> is the version people use today. The
+<em>challenger</em> is the version you want to try. Run both on the same
+questions in a test environment, without sending claims or changing
+records.</p>
+<figure class="cc-figure"><figcaption>Compare the same question</figcaption><p class="cc-node "><strong>One test question</strong>“Can I claim a DKK 1,600 hotel stay?”</p><div class="cc-link" aria-hidden="true">↙ &nbsp; ↘</div><div class="cc-split"><p class="cc-node "><strong>Current version</strong>Mentions manager approval.</p><p class="cc-node "><strong>New version</strong>Says to upload the receipt.</p></div><div class="cc-link" aria-hidden="true">↓</div><p class="cc-node cc-result"><strong>Decision</strong>Keep the current version: the new one missed a required step.</p></figure>
+<p>Make one change at a time. If you’re testing a shorter prompt, use
+the same model, policy documents and permissions for both versions. That
+way, if an answer changes, you know where to look.</p>
+<h2 id="decide-what-would-stop-the-release">Decide what would stop the
+release</h2>
+<p>Before you open the results, agree on the mistakes that would rule
+out the new version. In this example, missing a required approval is one
+of them.</p>
+<p>Try the hotel question with an amount just below the limit, one just
+above it, and one with no amount at all. The assistant should find the
+right policy, explain what to do next, and ask for the amount when it
+matters. Keep a few examples aside for a final check so you’re not
+grading the exact questions you tuned on.</p>
+<p>Check speed and cost once the new version clears those requirements.
+If the results are mixed or the advantage isn’t clear, keep the current
+version and test again.</p>
+<h2 id="roll-out-to-a-few-users-first">Roll out to a few users
+first</h2>
+<p>Release the exact version you tested to a small group. Keep the old
+version ready. Look for the same mistakes you checked in testing: are
+people still being told when they need approval?</p>
+<figure class="cc-figure"><figcaption>Decide whether to expand the rollout</figcaption><p class="cc-node "><strong>Start small</strong>Give a few users the tested version.</p><div class="cc-link" aria-hidden="true">↓</div><p class="cc-node "><strong>Check</strong>Are important rules still making it into the answers?</p><div class="cc-link" aria-hidden="true">↙ &nbsp; ↘</div><div class="cc-split"><p class="cc-node cc-result"><strong>If a critical error appears</strong>Switch back to the previous version.</p><p class="cc-node cc-result"><strong>If the answers hold up</strong>Give more users access in steps.</p></div><p class="cc-note">When the result is unclear, pause and gather more evidence.</p></figure>
+<p>If a critical mistake appears, switch back. If the new version holds
+up, expand the rollout in steps. You don’t need a big benchmark to
+start. Pick one mistake you want to prevent and write the first test for
+it.</p>
   </div>
 </article>
 </main>

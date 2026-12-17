@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hvornår er den nye AI-assistent god nok til drift? | CoreAI</title>
-<meta name="description" content="Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.">
+<meta name="description" content="Et hurtigt AI-svar kan stadig føre nogen på afveje. Sådan tester I en ny version, før alle får adgang.">
 <meta name="theme-color" content="#F4F4F0">
 <link rel="canonical" href="https://www.coreai.dk/da/blog/champion-challenger.html">
 <link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/champion-challenger.html">
@@ -12,12 +12,23 @@
 <link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/champion-challenger.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Hvornår er den nye AI-assistent god nok til drift?">
-<meta property="og:description" content="Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.">
+<meta property="og:description" content="Et hurtigt AI-svar kan stadig føre nogen på afveje. Sådan tester I en ny version, før alle får adgang.">
 <meta property="og:url" content="https://www.coreai.dk/da/blog/champion-challenger.html">
 <meta property="og:locale" content="da_DK">
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hvornår er den nye AI-assistent god nok til drift?", "description": "Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.", "inLanguage": "da", "mainEntityOfPage": "https://www.coreai.dk/da/blog/champion-challenger.html", "author": {"@type": "Person", "name": "Taras Tsarenko"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hvornår er den nye AI-assistent god nok til drift?", "description": "Et hurtigt AI-svar kan stadig føre nogen på afveje. Sådan tester I en ny version, før alle får adgang.", "inLanguage": "da", "mainEntityOfPage": "https://www.coreai.dk/da/blog/champion-challenger.html", "author": {"@type": "Person", "name": "Taras Tsarenko"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<style>
+.cc-figure{margin:1.55rem 0 1.8rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.cc-figure figcaption{font-weight:720;margin-bottom:.75rem}
+.cc-figure .cc-node{margin:0;padding:.65rem .8rem;background:var(--paper);min-width:0;overflow-wrap:anywhere;border:1px solid var(--rule)}
+.cc-node strong{display:block;margin-bottom:.17rem}
+.cc-figure .cc-link{margin:.14rem 0;text-align:center;line-height:1.3}
+.cc-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.cc-figure .cc-result{border-inline-start:4px solid var(--ink)}
+.cc-figure .cc-note{margin:.65rem 0 0;color:var(--muted);font-size:.92em}
+@media(max-width:480px){.cc-split{grid-template-columns:1fr}}
+</style>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body class="blog-page">
@@ -32,62 +43,51 @@
     <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
     <p class="blog-kicker"><span>AI-evaluering</span> Taras Tsarenko</p>
     <h1>Hvornår er den nye AI-assistent god nok til drift?</h1>
-    <p class="blog-lede">Brug champion–challenger-test til at sammenligne AI-versioner, opdage tilbagegang og udgive med mulighed for at skifte tilbage.</p>
+    <p class="blog-lede">Et hurtigt AI-svar kan stadig føre nogen på afveje. Sådan tester I en ny version, før alle får adgang.</p>
   </header>
   <div class="blog-copy">
-<p>En ny version af en intern AI-assistent svarer hurtigere på spørgsmål
-om udlæg. Til gengæld glemmer den at fortælle medarbejderne, at udlæg
-over et bestemt beløb kræver lederens godkendelse. Ville du sætte den i
-drift? En test med korte rutinespørgsmål siger måske ja. Medarbejderne,
-der får deres udlæg afvist, er nok uenige.</p>
-<p><strong>Champion–challenger-test gør den slags afvejninger synlige
-før en udgivelse.</strong> <em>Champion</em> er den version, brugerne
-har i dag. <em>Challenger</em> er en kandidat med én foreslået ændring.
-De får de samme opgaver, og I fastlægger på forhånd, hvad der skal til,
-før kandidaten kan overtage.</p>
-<h2 id="test-det-i-faktisk-har-ændret">Test det, I faktisk har
-ændret</h2>
-<p>Versionsstyr hele løsningen, ikke kun modellen. Gem prompten,
-indstillingerne for søgning, en fast version af kilderne, værktøjernes
-rettigheder og modelindstillingerne. Hvis I vil finde ud af, hvor meget
-kontekst assistenten behøver, så ændr måden, den udvælger kontekst på.
-Hold resten fast. Ellers ved I ikke, om forskellen skyldes bedre kilder
-eller en anden model.</p>
-<p>Kør testen adskilt fra den daglige drift. Brug tidligere værktøjssvar
-eller et testmiljø, så en test ikke indsender et rigtigt udlæg.
-Sammenlign de to svar for hver situation. Hold omskrivninger og
-oversættelser af samme situation samlet, når I opdeler eksemplerne i
-udviklingssæt og sluttest. Ellers kan teamet komme til at indstille
-kandidaten efter en opgave, de allerede kender.</p>
-<h2 id="et-hurtigere-svar-kan-stadig-tabe">Et hurtigere svar kan stadig
-tabe</h2>
-<p>I eksemplet med udlæg kan I stille tre spørgsmål:</p>
-<ul>
-<li><strong>Kilder:</strong> Fandt assistenten den politik, der gjaldt
-for det rigtige kontor og på den relevante dato?</li>
-<li><strong>Svar:</strong> Fik den beløbsgrænsen for godkendelse med, og
-forklarede den næste skridt?</li>
-<li><strong>Forløb:</strong> Hvis kontoret eller beløbet manglede,
-stillede den så det ene spørgsmål, der kunne afklare sagen?</li>
-</ul>
-<p>Automatisér de entydige tjek først. Brug en fast bedømmelsesguide og
-eksempler gennemgået af mennesker til vurderinger som, om en kilde
-faktisk underbygger et svar. Se på fejl fordelt på sprog og opgavetype,
-ikke kun gennemsnittet. En kortere svartid for de langsomste
-forespørgsler opvejer ikke, at et godkendelseskrav forsvinder. Ved
-uafgjort eller et uklart resultat beholder I den nuværende version.</p>
-<h2 id="en-bestået-test-er-ikke-det-samme-som-en-udgivelse">En bestået
-test er ikke det samme som en udgivelse</h2>
-<p>Sæt præcis den pakke i drift, I testede. Kontrollér dens digitale
-fingeraftryk før aktivering, og kontrollér bagefter, hvilken version
-systemet faktisk indlæste. Start med en lille andel af nye sessioner,
-hold øje med de fejltyper, I testede for, og behold den forrige version
-klar. Et skift tilbage kan beskytte fremtidige sessioner. Det kan ikke
-trække et svar tilbage, som en bruger allerede har modtaget.</p>
-<p>Start med én ændring og én fejltype, I vil undgå. Hvis I kan
-forklare, hvad der er blevet bedre, hvad der ikke er blevet værre, og
-hvordan I skifter tilbage, har I et grundlag for at beslutte, om
-kandidaten skal i drift.</p>
+<p>»Jeg har betalt 1.600 kr. for et hotel. Kan jeg få pengene
+tilbage?«</p>
+<p>Forestil dig, at jeres nye AI-assistent svarer på den halve tid: »Ja,
+du skal bare uploade kvitteringen.« Der er bare ét problem. I dette
+eksempel siger reglerne, at udlæg over 1.500 kr. kræver lederens
+godkendelse. Det fik den gamle assistent med. Den nye glemte det.</p>
+<p><strong>Det er en god grund til at beholde den gamle
+version.</strong> Det hurtige svar får medarbejderen til at springe et
+vigtigt trin over.</p>
+<h2 id="stil-begge-versioner-det-samme-spørgsmål">Stil begge versioner
+det samme spørgsmål</h2>
+<p>Det er idéen bag en <strong>champion–challenger-test</strong>.
+<em>Champion</em> er den version, medarbejderne bruger i dag.
+<em>Challenger</em> er den nye version, I vil afprøve. Giv dem de samme
+spørgsmål i et testmiljø, hvor de ikke kan indsende udlæg eller ændre
+oplysninger.</p>
+<figure class="cc-figure"><figcaption>Sammenlign svar på det samme spørgsmål</figcaption><p class="cc-node "><strong>Ét testspørgsmål</strong>»Kan jeg få dækket et hotelophold til 1.600 kr.?«</p><div class="cc-link" aria-hidden="true">↙ &nbsp; ↘</div><div class="cc-split"><p class="cc-node "><strong>Nuværende version</strong>Nævner lederens godkendelse.</p><p class="cc-node "><strong>Ny version</strong>Beder om at uploade kvitteringen.</p></div><div class="cc-link" aria-hidden="true">↓</div><p class="cc-node cc-result"><strong>Beslutning</strong>Behold den nuværende version: Den nye sprang et vigtigt trin over.</p></figure>
+<p>Ændr én ting ad gangen. Hvis I vil afprøve en kortere instruktion til
+assistenten, så behold samme model, kilder og rettigheder. Så ved I,
+hvor I skal lede, hvis svaret ændrer sig.</p>
+<h2 id="aftal-hvilke-fejl-der-stopper-en-udgivelse">Aftal, hvilke fejl
+der stopper en udgivelse</h2>
+<p>Inden I ser resultaterne, så aftal, hvilke fejl der gør, at den nye
+version ikke må overtage. I dette eksempel er et glemt godkendelseskrav
+nok til at stoppe den.</p>
+<p>Prøv hotelspørgsmålet med et beløb lige under grænsen, et lige over
+og et helt uden beløb. Assistenten skal finde de rigtige regler,
+forklare næste skridt og spørge om beløbet, når det er nødvendigt. Gem
+et par eksempler til sluttesten, så I ikke kun bedømmer assistenten på
+spørgsmål, I allerede har tilpasset den efter.</p>
+<p>Sammenlign først svartid og omkostninger, når kravene til svarene er
+opfyldt. Hvis resultaterne peger i hver sin retning, eller gevinsten er
+uklar, så behold den nuværende version og test igen.</p>
+<h2 id="prøv-den-nye-version-med-få-brugere-først">Prøv den nye version
+med få brugere først</h2>
+<p>Giv en lille gruppe adgang til præcis den version, I testede. Hav den
+gamle version klar. Hold øje med de samme fejl som i testen: Får
+medarbejderne stadig at vide, hvornår et udlæg kræver godkendelse?</p>
+<figure class="cc-figure"><figcaption>Afgør, om flere skal have adgang</figcaption><p class="cc-node "><strong>Start med få brugere</strong>Giv en lille gruppe den testede version.</p><div class="cc-link" aria-hidden="true">↓</div><p class="cc-node "><strong>Følg med</strong>Får assistenten stadig de vigtige regler med i svarene?</p><div class="cc-link" aria-hidden="true">↙ &nbsp; ↘</div><div class="cc-split"><p class="cc-node cc-result"><strong>Hvis der opstår en kritisk fejl</strong>Skift tilbage til den forrige version.</p><p class="cc-node cc-result"><strong>Hvis svarene holder</strong>Giv gradvist flere brugere adgang.</p></div><p class="cc-note">Hvis resultatet er uklart, så sæt udrulningen på pause og undersøg det nærmere.</p></figure>
+<p>Dukker der en kritisk fejl op, så skift tilbage. Holder den nye
+version, kan I gradvist give flere adgang. Start enkelt: Vælg én fejl, I
+vil undgå, og skriv den første test for den.</p>
   </div>
 </article>
 </main>
