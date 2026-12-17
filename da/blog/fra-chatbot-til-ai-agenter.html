@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra chatbot til AI-agenter: Hvad vi lærte af Viktor på Amazon Bedrock | CoreAI</title>
+<meta name="description" content="Hvordan Viktor udviklede sig fra en sprogmodel med opslag til specialiserede agenter, og hvornår en enklere løsning er bedre.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/fra-chatbot-til-ai-agenter.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/fra-chatbot-til-ai-agenter.html">
+<meta property="og:title" content="Fra chatbot til AI-agenter: Hvad vi lærte af Viktor på Amazon Bedrock">
+<meta property="og:description" content="Hvordan Viktor udviklede sig fra en sprogmodel med opslag til specialiserede agenter, og hvornår en enklere løsning er bedre.">
+<meta property="og:locale" content="da_DK">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fra chatbot til AI-agenter: Hvad vi lærte af Viktor på Amazon Bedrock", "description": "Hvordan Viktor udviklede sig fra en sprogmodel med opslag til specialiserede agenter, og hvornår en enklere løsning er bedre.", "inLanguage": "da", "mainEntityOfPage": "https://www.coreai.dk/da/blog/fra-chatbot-til-ai-agenter.html", "author": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}, "publisher": {"@type": "Organization", "name": "CoreAI", "url": "https://www.coreai.dk/"}}</script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#indhold">Gå til indhold</a>
+<header class="blog-header">
+  <div class="blog-shell blog-header-inner">
+    <a class="blog-brand" href="../../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+    <nav aria-label="Hovedmenu"><a href="./" >Blog</a><a href="../../#services">Ydelser</a></nav>
+  </div>
+</header>
+<main id="indhold" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./">← Alle artikler</a>
+    <p class="blog-kicker"><span>Arkitektur</span> CoreAI</p>
+    <h1>Fra chatbot til AI-agenter: Hvad vi lærte af Viktor på Amazon Bedrock</h1>
+    <p class="blog-lede">Hvordan Viktor udviklede sig fra en sprogmodel med opslag til specialiserede agenter, og hvornår en enklere løsning er bedre.</p>
+  </header>
+  <div class="blog-copy"><p>En ukrainsk flygtning kan spørge om hjælp til at finde en bolig i Danmark. Det lyder som ét spørgsmål, men det kan dække over vidt forskellige behov: et link til kommunen, en forklaring på et brev eller hjælp til en konkret sag. Da det frivillige hold i Bevar Ukraine byggede Viktor, blev forskellen vigtig. En sprogmodel kan formulere et godt svar, men først skal systemet afgøre, hvilken slags hjælp der er brug for. Det er den beslutning, der forbinder den klassiske chatbot med en agentbaseret arkitektur.</p>
+<h2 id="hvad-viktor-faktisk-blev-bygget-til">Hvad Viktor faktisk blev bygget til</h2>
+<p>I <a href="https://aws.amazon.com/blogs/machine-learning/build-a-scalable-ai-assistant-to-help-refugees-using-aws/">AWS’ tekniske artikel fra juni 2025</a> beskrev vi, hvordan Viktor kombinerede Claude 3.5 på Amazon Bedrock med semantisk søgning via Amazon Titan Embeddings. Søgningen kunne finde relevante passager, selv når en bruger formulerede et spørgsmål anderledes end kildeteksten. Sprogmodellen brugte materialet til at formulere et svar. Det er princippet bag RAG (<em>retrieval-augmented generation</em>): find relevant viden, før modellen skriver.</p>
+<p><a href="https://aws.amazon.com/blogs/publicsector/bevar-ukraine-empowering-ukrainian-refugees-with-ai-powered-support-on-aws/">Bevar Ukraines kundecase på AWS fra februar 2026</a> viser den samme løsning fra organisationens perspektiv. Den beskriver, hvordan frivillige hjalp med at gennemgå svar og forbedre vidensgrundlaget, og hvordan komplekse sager blev henvist til mennesker. Mere avanceret fordeling af henvendelser og bedre eskalering stod stadig som udviklingspunkter. Den senere <a href="https://aws.amazon.com/solutions/case-studies/bevar-ukraine-case-study/">officielle AWS-kundehistorie</a> beskriver, hvordan Viktor udviklede sig til et system med omkring 150 specialiserede agenter. Nogle oversætter eller bidrager med viden på et fagområde; andre deler sammensatte spørgsmål op. Det er specialisering af svararbejdet, ikke et udsagn om, at systemet selv træffer afgørelser eller handler på brugernes vegne.</p>
+<h2 id="brug-den-enkleste-rute-der-kan-løse-opgaven">Brug den enkleste rute, der kan løse opgaven</h2>
+<p>Når vi designer et tilsvarende system i dag, vil vi give hver type henvendelse en tydelig rute. Et rutinespørgsmål skal ikke gennem flere modeller, bare fordi arkitekturen tillader det. En kendt og stabil oplysning kan ofte besvares med en godkendt tekst og et link. Et mere åbent spørgsmål kan have brug for semantisk søgning i udvalgte kilder og et svar, der viser, hvor oplysningerne kommer fra. Hvis spørgsmålet er uklart, er ét præcist opfølgende spørgsmål ofte mere nyttigt end et langt svar på en forkert antagelse.</p>
+<p>En fast regel er let at teste og hurtig at køre, men den kan overse spørgsmål formuleret på uventede måder eller på tværs af sprog. En modelbaseret klassifikation kan bedre håndtere sproglig variation, men koster et ekstra kald og kan stadig vælge forkert. Derfor vil vi starte med regler dér, hvor grænsen er klar, og bruge modellen til tvivlstilfælde. For sager med store konsekvenser bør manglende eller modstridende kilder føre til afklaring eller menneskelig vurdering. Modellens egen selvsikkerhed er ikke tilstrækkelig dokumentation.</p>
+<h2 id="et-eksempel-fra-et-generelt-svar-til-tre-mulige-næste-skridt">Et eksempel: Fra et generelt svar til tre mulige næste skridt</h2>
+<p>Forestil dig spørgsmålet: <em>Jeg har fået et brev om min boligsag. Hvad gør jeg nu?</em> Eksemplet her illustrerer en mulig arkitektur, ikke et produktionsflow fra Viktor.</p>
+<ol type="1">
+<li><strong>Afklar behovet.</strong> Spørg, om brugeren vil forstå et ord i brevet eller have hjælp til at reagere på en afgørelse. Bed ikke om CPR-nummer eller et helt dokument for at finde den rette vej.</li>
+<li><strong>Slå op, hvis spørgsmålet kan besvares generelt.</strong> Brug en godkendt offentlig kilde til at forklare et begreb eller vise, hvor man kan få hjælp. Gør det klart, at svaret ikke afgør den konkrete sag.</li>
+<li><strong>Henvis videre, når det kræver en vurdering.</strong> Hvis en afgørelse eller en individuel frist er på spil, så vis brugeren en relevant menneskelig kontakt. Lov ikke, at nogen har modtaget sagen, hvis systemet kun har vist et link.</li>
+</ol>
+<h2 id="hvornår-en-agent-giver-mening">Hvornår en agent giver mening</h2>
+<p>Først når næste skridt kræver en handling, ville vi give en agent adgang til et værktøj. Den kan eksempelvis finde ledige rådgivningstider med læseadgang. Hvis den senere får lov til at booke, bør brugeren kunne godkende tid og sted, inden noget sendes. Systemet skal også kunne håndtere et mislykket kald, uden at det forsøger at booke den samme tid to gange.</p>
+<p>Før vi ville udvide sådan en løsning, ville vi teste, hvem der bliver sendt den forkerte vej. Et lille sæt med realistiske danske og ukrainske spørgsmål kan afsløre, om systemet overser behovet for menneskelig hjælp, vælger et dårligt kildegrundlag eller spørger om mere, end det behøver. Sammenlign ruterne på kvalitet, svartid og omkostning. Hvis en enkel rute løser opgaven lige så godt, er der ingen grund til at gøre den mere autonom.</p>
+<p>Det vigtigste, vi tog med fra Viktor, var ikke, at enhver chatbot bør blive til en agent. Det var, at systemet skal kunne skelne mellem at finde et svar, at hjælpe et menneske videre og at handle på brugerens vegne.</p>
+</div>
+</article>
+<aside aria-labelledby="mere" class="blog-related"><h2 id="mere">Læs også</h2><ul><li><a href="saadan-byggede-vi-viktor.html">Sådan byggede vi Viktor: En AI-assistent til ukrainere i Danmark</a></li><li><a href="ai-agenter-i-produktion.html">AI-agenter i produktion: En praktisk tjekliste for danske virksomheder</a></li></ul></aside>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../../#contact">Kontakt CoreAI</a></footer>
+</body>
+</html>
