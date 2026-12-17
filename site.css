@@ -857,3 +857,5 @@ body{
   .pcv > div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
   .case-figs--big{grid-template-columns:1fr}
 }
+
+.case-nav-actions{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.4rem);margin-inline-start:auto}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case: Viktor AI, flersproget hjælp til flygtninge i Danmark — CoreAI</title>
+<meta name="description" content="Viktor AI er udviklet i samarbejde med AWS. Platformen bruger over 100 specialiserede agenter til at hjælpe flygtninge i Danmark med offentlige tilbud, sundhed, bolig, arbejde og uddannelse.">
+<meta name="theme-color" content="#F4F4F0">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case: Viktor AI, flersproget hjælp til flygtninge i Danmark — CoreAI">
+<meta property="og:description" content="Viktor AI er udviklet i samarbejde med AWS. Platformen bruger over 100 specialiserede agenter til at hjælpe flygtninge i Danmark med offentlige tilbud, sundhed, bolig, arbejde og uddannelse.">
+<meta property="og:locale" content="da_DK">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23F4F4F0'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23F4F4F0'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23F4F4F0'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23C9F227'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+<link rel="canonical" href="https://www.coreai.dk/da/case-ai-architecture.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/case-ai-architecture.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/case-ai-architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/case-ai-architecture.html">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Gå til indhold</a>
+<header class="nav" id="nav" data-theme="light">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html#top" aria-label="CoreAI — forside">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="0" width="7" height="7" fill="currentColor"/><rect x="9" y="0" width="7" height="7" fill="currentColor"/><rect x="0" y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111" stroke-width="1"/></svg>
+      CoreAI
+    </a>
+    <nav aria-label="Hovednavigation">
+      <ul class="nav__links">
+        <li><a href="index.html#services">Ydelser</a></li>
+        <li><a href="index.html#systems">Systemer</a></li>
+        <li><a href="index.html#method">Metode</a></li>
+        <li><a href="index.html#projects">Erfaring</a></li>
+        <li><a href="index.html#contact">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="nav__back" href="../case-ai-architecture.html" lang="en" hreflang="en" aria-label="Read this case in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+  <section class="case-hero" data-theme="light" aria-labelledby="case-title">
+    <div class="container">
+      <div class="grid case-hero__grid">
+        <div class="case-hero__text">
+          <a class="case-crumb label" href="index.html#services">Ydelse 03 / AI-arkitektur og rådgivning</a>
+          
+          <h1 id="case-title" class="case-title mask">
+        <span class="ln" style="--i:0"><span>Viktor AI</span></span>
+        <span class="ln" style="--i:1"><span>Flersproget hjælp til</span></span>
+        <span class="ln" style="--i:2"><span>flygtninge i Danmark.</span></span>
+          </h1>
+          <p class="case-lede reveal">Over 100 specialiserede AI-agenter hjælper flygtninge med at finde praktisk vejledning om offentlige tilbud, sundhed, bolig, arbejde og uddannelse på deres eget sprog.</p>
+          <p class="case-aws"><img src="../aws-logo.svg" alt="AWS" width="68" height="41"><span>Udviklet i samarbejde med AWS</span></p>
+        </div>
+        <figure class="case-hero__map fig fig--ink reveal">
+          <div class="fig__frame"><svg viewBox="0 0 400 236" role="img" aria-label="Diagram: Et sproglag og en fordeler sender spørgsmål på forskellige sprog videre til en af over 100 specialiserede agenter, f.eks. inden for sundhed, bolig, arbejde, uddannelse eller jura.">
+  <text class="tm" x="0" y="12">PÅ OVER 100 SPROG</text>
+  <rect class="s wf6l" x="0" y="26" width="124" height="36" style="animation-delay:0s"/><text class="tm" x="8" y="48">Hvor tilmelder jeg mig?</text>
+  <rect class="s wf6l" x="0" y="84" width="124" height="36" style="animation-delay:0s"/><text class="tm" x="8" y="106">Til lægen?</text>
+  <rect class="s wf6l" x="0" y="142" width="124" height="36" style="animation-delay:0s"/><text class="tm" x="8" y="164">Finde et job?</text>
+  <path class="s flow" d="M124 44H138V102M124 102H138M124 160H138V102M138 102H152"/>
+  <rect class="s wf6l" x="152" y="62" width="92" height="80" style="animation-delay:1s"/><text class="t" x="162" y="92">SPROG</text><text class="t" x="162" y="108">FORDELER</text><text class="tm" x="162" y="128">alle sprog</text>
+  <path class="s flow" d="M244 102H256M256 26V190M256 26H268M256 62H268M256 98H268M256 134H268M256 170H268"/>
+  <rect class="s wf6l" x="268" y="12" width="132" height="28" style="animation-delay:2s"/><text class="t" x="278" y="30">SUNDHED</text>
+  <rect class="s wf6l" x="268" y="48" width="132" height="28" style="animation-delay:2.8s"/><text class="t" x="278" y="66">BOLIG</text>
+  <rect class="s wf6l" x="268" y="84" width="132" height="28" style="animation-delay:3.6s"/><text class="t" x="278" y="102">ARBEJDE</text>
+  <rect class="s wf6l" x="268" y="120" width="132" height="28" style="animation-delay:4.4s"/><text class="t" x="278" y="138">UDDANNELSE</text>
+  <rect class="s wf6l" x="268" y="156" width="132" height="28" style="animation-delay:5.2s"/><text class="t" x="278" y="174">JURA</text>
+  <rect class="fa" x="268" y="196" width="132" height="28"/><text class="ti" x="278" y="214">100+ AGENTER</text>
+</svg></div>
+        </figure>
+      </div>
+      <dl class="grid case-meta">
+        <div><dt>Område</dt><dd>Offentlige tilbud, sundhed, bolig, beskæftigelse, uddannelse og juridiske processer</dd></div>
+        <div><dt>Tilgang</dt><dd>Specialiserede agenter bag én flersproget brugerflade</dd></div>
+        <div><dt>Ydelse</dt><dd>AI-arkitektur og rådgivning</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="case-sec" data-theme="light">
+    <div class="container"><div class="grid">
+      <p class="label">Funktioner</p>
+      <div class="case-body reveal">
+<h2>To ting får arkitekturen til at fungere.</h2>
+        <div class="case-figs case-figs--big">
+          <div><b>100+</b><span>sprog. Brugerne stiller spørgsmål på deres eget sprog og får svar på samme sprog.</span></div>
+          <div><b>100+</b><span>specialiserede AI-agenter. Hver agent dækker et bestemt informationsbehov.</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="case-sec" data-theme="light">
+    <div class="container"><div class="grid">
+      <p class="label">Casen</p>
+      <div class="pcv reveal">
+        <div><span class="n">01 · Problem</span>
+          <p>Flygtninge, der ankommer til Danmark, skal finde rundt i offentlige tilbud, sundhedsvæsen, bolig, beskæftigelse, uddannelse og juridiske processer. Oplysningerne ligger spredt på tværs af myndigheder og hjemmesider, som regel på dansk eller engelsk. Hjælpeorganisationer kan ikke give alle personlig vejledning.</p></div>
+        <div><span class="n">02 · Løsning</span>
+          <p>Viktor AI er en flersproget platform udviklet i samarbejde med AWS. Brugerne kan spørge på over 100 sprog. Viktor sender hvert spørgsmål til en af over 100 specialiserede agenter, der hver dækker et bestemt informationsbehov. Spørgsmål, der kræver mere opmærksomhed, går videre til et menneske.</p></div>
+        <div><span class="n">03 · Værdi</span>
+          <p>Vejledningen er tilgængelig på tværs af sprog og kan dække flere emner, uden at hjælpen kræver flere medarbejdere. Når rutinespørgsmål ikke længere fylder på samme måde, kan medarbejderne koncentrere sig om de sager, der kræver dem. Arkitekturen kan udvides med nye ydelser efter behov.</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="case-dark" data-theme="dark">
+    <div class="container"><div class="grid">
+      <p class="label">Sådan fungerer det</p>
+      <h2 class="mask"><span class="ln"><span>Fra et spørgsmål på eget sprog til den rette agent.</span></span></h2>
+      <p class="intro reveal">Forløbet er det samme for alle emner. Det er den agent, der svarer, som varierer.</p>
+      <ol class="cd-steps reveal"><li><span class="n">01</span><div><h3>Stil et spørgsmål</h3><p>Brugeren skriver med egne ord på sit eget sprog.</p></div></li><li><span class="n">02</span><div><h3>Sproglag</h3><p>Platformen genkender sproget og oversætter begge veje, så brugeren ikke behøver at skifte til dansk eller engelsk.</p></div></li><li><span class="n">03</span><div><h3>Fordeling</h3><p>En fordeler identificerer emnet og vælger den relevante specialiserede agent.</p></div></li><li><span class="n">04</span><div><h3>Specialiserede agenter</h3><p>Hver agent dækker et bestemt behov, f.eks. sundhed, bolig, beskæftigelse, uddannelse eller offentlige tilbud. Nye agenter kan udvide platformen, uden at den skal bygges om.</p></div></li><li><span class="n">05</span><div><h3>Svar</h3><p>Svaret kommer tilbage som praktisk vejledning på brugerens eget sprog.</p></div></li><li><span class="n">06</span><div><h3>Et menneske tager over</h3><p>Når et spørgsmål kræver mere opmærksomhed, går det videre til rådgiverteamet.</p></div></li></ol>
+      <figure class="cd-fig fig reveal">
+        <div class="fig__stick">
+        <div class="fig__frame">
+          <svg viewBox="0 0 400 408" role="img" aria-label="Diagram: Et sproglag genkender sproget i spørgsmålet og oversætter begge veje. En fordeler identificerer emnet og sender spørgsmålet til en af over 100 specialiserede agenter, f.eks. inden for sundhed, bolig, arbejde, uddannelse, jura eller offentlige tilbud. Svaret kommer på brugerens eget sprog. Spørgsmål, der kræver mere opmærksomhed, går videre til rådgiverteamet.">
+            <g>
+              <rect class="s wf12" x="0" y="0" width="270" height="40" style="animation-delay:0s"/><text class="t wf12n" x="10" y="18" style="animation-delay:0s">SPØRGSMÅL</text><text class="tm wf12s" x="10" y="33" style="animation-delay:0s">stillet på eget sprog</text>
+              <rect class="s wf12" x="0" y="60" width="270" height="40" style="animation-delay:1s"/><text class="t wf12n" x="10" y="78" style="animation-delay:1s">SPROGLAG</text><text class="tm wf12s" x="10" y="93" style="animation-delay:1s">genkend · oversæt begge veje</text>
+              <rect class="s wf12" x="0" y="120" width="270" height="40" style="animation-delay:2s"/><text class="t wf12n" x="10" y="138" style="animation-delay:2s">FORDELER</text><text class="tm wf12s" x="10" y="153" style="animation-delay:2s">emne → specialiseret agent</text>
+            </g>
+            <text class="tm" x="0" y="177">SPECIALISEREDE AGENTER</text>
+            <rect class="s" x="0" y="184" width="270" height="152" stroke-dasharray="2 4"/>
+            <g>
+              <rect class="s wf12" x="8"   y="194" width="82" height="46" style="animation-delay:3s"/><text class="t wf12n" x="16" y="221" style="animation-delay:3s">SUNDHED</text>
+              <rect class="s wf12" x="98"  y="194" width="82" height="46" style="animation-delay:4s"/><text class="t wf12n" x="106" y="221" style="animation-delay:4s">BOLIG</text>
+              <rect class="s wf12" x="188" y="194" width="74" height="46" style="animation-delay:5s"/><text class="t wf12n" x="196" y="221" style="animation-delay:5s">ARBEJDE</text>
+              <rect class="s wf12" x="8"   y="248" width="82" height="46" style="animation-delay:6s"/><text class="t wf12n" x="14" y="275" style="animation-delay:6s">UDDANNELSE</text>
+              <rect class="s wf12" x="98"  y="248" width="82" height="46" style="animation-delay:7s"/><text class="t wf12n" x="106" y="275" style="animation-delay:7s">JURA</text>
+              <rect class="s wf12" x="188" y="248" width="74" height="46" style="animation-delay:8s"/><text class="t wf12n" x="194" y="275" style="animation-delay:8s">TILBUD</text>
+            </g>
+            <rect class="s" x="8" y="302" width="254" height="26"/><text class="tm" x="16" y="319">100+ agenter · udvides over tid</text>
+            <g>
+              <rect class="s wf12" x="0" y="354" width="270" height="40" style="animation-delay:9s"/><text class="t wf12n" x="10" y="372" style="animation-delay:9s">SVAR</text><text class="tm wf12s" x="10" y="387" style="animation-delay:9s">på brugerens eget sprog</text>
+            </g>
+            <path class="s flow" d="M135 40V60M135 100V120M135 160V184M135 336V354"/>
+            <rect class="s" x="296" y="56" width="104" height="48"/><text class="t" x="304" y="80" style="font-size:20px;font-weight:500">100+</text><text class="tm" x="304" y="95">sprog</text>
+            <path class="s" d="M270 80H296" stroke-dasharray="2 3"/>
+            <rect class="fa" x="296" y="214" width="104" height="80"/>
+            <text class="ti" x="306" y="238">RÅDGIVER-</text><text class="ti" x="306" y="253">TEAM</text><text class="ti" x="306" y="276" style="font-weight:400;font-size:10px">komplekse sager</text>
+            <path class="s flow" d="M270 254H296"/>
+          </svg>
+        </div>
+        </div>
+      </figure>
+    </div></div>
+  </section>
+
+  <section class="case-sec" data-theme="light">
+    <div class="container"><div class="grid">
+      <p class="label">Værdi</p>
+      <div class="case-body reveal">
+<h2>Organisatorisk og social værdi.</h2><ul class="case-list"><li>Tilgængelig vejledning på tværs af sprog.</li><li>Hjælp på mange områder, som kan udvides efter behov.</li><li>Mindre rutinearbejde for hjælpeorganisationerne.</li><li>Bedre brug af rådgivernes tid.</li><li>En arkitektur, der kan udvides med nye ydelser.</li></ul><p class="case-note">Vi offentliggør ikke brugstal eller resultater på denne caseside.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="case-dark" data-theme="dark">
+    <div class="container"><div class="grid">
+      <p class="label">Koncept</p>
+      <h2 class="mask"><span class="ln"><span>En bevillingsassistent til NGO’er.</span></span></h2>
+      <p class="intro reveal">Samme princip med specialiseret viden, klare kilder og menneskelige beslutninger kan bruges til en anden flaskehals i nonprofitorganisationer: at finde puljer, skrive ansøgninger og rapportere om bevillinger.</p>
+      <ol class="cd-steps reveal"><li><span class="n">01</span><div><h3>Opslag og profil</h3><p>Assistenten samler puljeopslag og sammenholder dem med organisationens formål, historik og kapacitet.</p></div></li><li><span class="n">02</span><div><h3>Match og kriterier</h3><p>Assistenten prioriterer mulighederne og henviser til den regel, der ligger bag hver vurdering af, om organisationen kan søge.</p></div></li><li><span class="n">03</span><div><h3>Udkast</h3><p>Afsnit bygger på tidligere ansøgninger og projektdata. Tal hentes fra kilder og genereres ikke.</p></div></li><li><span class="n">04</span><div><h3>Den ansvarlige beslutter</h3><p>Et menneske redigerer og godkender hvert afsnit. Intet bliver indsendt automatisk.</p></div></li><li><span class="n">05</span><div><h3>Rapporter og påmindelser</h3><p>Rapporter samles fra projektmaterialet, og en oversigt gør frister og forpligtelser synlige.</p></div></li></ol>
+      <figure class="cd-fig fig reveal">
+        <div class="fig__stick">
+        <div class="fig__frame">
+          <svg viewBox="0 0 400 360" role="img" aria-label="Diagram over et koncept: Puljeopslag sammenholdes med organisationens profil og reglerne for at søge. Systemet bruger tidligere ansøgninger og projektdata til at skrive udkast. Den bevillingsansvarlige redigerer og godkender afsnittene; et menneske indsender ansøgningen. Rapporter bygger på projektmaterialet. Frister vises i en særskilt oversigt.">
+            <g>
+              <rect class="s wf6" x="0" y="0" width="130" height="40" style="animation-delay:0s"/><text class="t wf6n" x="10" y="18" style="animation-delay:0s">PULJEOPSLAG</text><text class="tm wf6s" x="10" y="33" style="animation-delay:0s">EU · fonde</text>
+              <rect class="s wf6" x="140" y="0" width="130" height="40" style="animation-delay:0s"/><text class="t wf6n" x="150" y="18" style="animation-delay:0s">ORG.PROFIL</text><text class="tm wf6s" x="150" y="33" style="animation-delay:0s">formål · historik</text>
+              <rect class="s wf6" x="0" y="60" width="270" height="44" style="animation-delay:1s"/><text class="t wf6n" x="10" y="80" style="animation-delay:1s">MATCH OG KRITERIER</text><text class="tm wf6s" x="10" y="96" style="animation-delay:1s">prioriteret · med regelhenvisning</text>
+              <rect class="s wf6" x="0" y="124" width="270" height="44" style="animation-delay:2s"/><text class="t wf6n" x="10" y="144" style="animation-delay:2s">UDKAST</text><text class="tm wf6s" x="10" y="160" style="animation-delay:2s">tidligere ansøgninger · projektdata</text>
+              <rect class="s wf6" x="0" y="188" width="270" height="44" style="animation-delay:3s"/><text class="t wf6n" x="10" y="208" style="animation-delay:3s">BEVILLINGSANSVARLIG</text><text class="tm wf6s" x="10" y="224" style="animation-delay:3s">redigerer · godkender hvert afsnit</text>
+              <rect class="fa" x="258" y="182" width="12" height="12"/>
+              <rect class="s wf6" x="0" y="252" width="270" height="40" style="animation-delay:4s"/><text class="t wf6n" x="10" y="270" style="animation-delay:4s">INDSEND</text><text class="tm wf6s" x="10" y="285" style="animation-delay:4s">af et menneske · aldrig automatisk</text>
+              <rect class="s wf6" x="0" y="312" width="270" height="40" style="animation-delay:5s"/><text class="t wf6n" x="10" y="330" style="animation-delay:5s">RAPPORT</text><text class="tm wf6s" x="10" y="345" style="animation-delay:5s">fra projektmateriale · med kilder</text>
+            </g>
+            <path class="s flow" d="M65 40V60M205 40V60M135 104V124M135 168V188M135 232V252M135 292V312"/>
+            <rect class="s" x="330" y="60" width="40" height="292"/>
+            <text class="t" x="350" y="206" text-anchor="middle" transform="rotate(-90 350 206)">FRISTER OG PÅMINDELSER</text>
+            <path class="s" d="M270 82H330M270 146H330M270 274H330M270 332H330" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        </div>
+      </figure>
+    </div></div>
+  </section>
+
+  <section class="case-sec" data-theme="light">
+    <div class="container"><div class="grid">
+      <p class="label">Status</p>
+      <div class="case-body reveal">
+<p class="case-note" style="margin-top:0">Bevillingsassistenten er et koncept, som CoreAI kan undersøge sammen med en NGO. Systemet er ikke leveret, og vi gør ikke krav på resultater.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="case-more" aria-label="Andre cases">
+    <div class="container"><div class="grid">
+      <p class="label">Andre cases</p>
+      <ul>
+        <li><a href="case-harness.html"><b>01 · Fælles platform til AI-agenter</b><span>En AI-agentplatform til økonomifunktionen i en koncern</span></a></li>
+        <li><a href="case-sdlc.html"><b>02 · Softwareudvikling med AI-agenter</b><span>Sådan tog en softwareenhed i energibranchen AI-agenter i brug</span></a></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section id="contact" class="contact contact--short" data-theme="accent" aria-labelledby="contact-title">
+    <div class="container contact__inner">
+      <p class="label">Kontakt</p>
+      <h2 id="contact-title" class="contact__title mask">
+        <span class="ln" style="--i:0"><span>Klar til at få</span></span>
+        <span class="ln" style="--i:1"><span>AI i drift?</span></span>
+      </h2>
+      <div class="grid contact__row">
+        <p class="contact__text reveal">Har du brug for en AI-køreplan, en referencearkitektur eller en fungerende prototype? Lad os finde det rigtige sted at begynde.</p>
+        <div class="contact__cta reveal" style="--d:2">
+          <a class="btn btn--lg btn--on-accent" href="mailto:contact@core.ai?subject=AI%20architecture%20and%20consulting"><span>Tag en snak med os</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <dl class="grid contact__details">
+        <div><dt>E-mail</dt><dd><a href="mailto:contact@core.ai">contact@core.ai</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://dk.linkedin.com/company/coreai-dk" rel="noopener">linkedin.com/company/coreai-dk</a></dd></div>
+        <div><dt>Sted</dt><dd>København, Danmark</dd></div>
+      </dl>
+      <footer class="footer">
+        <span>© <span data-year>2026</span> CoreAI · Rådgivning om AI i organisationer</span>
+        <a href="index.html#top">Tilbage til forsiden ↑</a>
+      </footer>
+    </div>
+  </section>
+</main>
+<script src="../case.js"></script>
+</body>
+</html>
