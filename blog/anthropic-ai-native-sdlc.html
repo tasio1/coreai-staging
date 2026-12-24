@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic’s AI-native SDLC: from intent to production | CoreAI</title>
+<meta name="description" content="A practical guide to Anthropic’s six-stage AI-native software lifecycle: plan, design, build, test, deploy and maintain, with human approval and evaluations.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/anthropic-ai-native-sdlc.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Anthropic’s AI-native SDLC: from intent to production">
+<meta property="og:description" content="A practical guide to Anthropic’s six-stage AI-native software lifecycle: plan, design, build, test, deploy and maintain, with human approval and evaluations.">
+<meta property="og:url" content="https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../da/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Anthropic’s AI-native SDLC: from intent to production","description":"A practical guide to Anthropic’s six-stage AI-native software lifecycle: plan, design, build, test, deploy and maintain, with human approval and evaluations.","inLanguage":"en","datePublished":"2026-12-24","mainEntityOfPage":"https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"}}</script>
+<style>
+.sdlc-flow{margin:1.55rem 0 1.8rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.sdlc-flow figcaption{font-weight:720;margin-bottom:.75rem}
+.blog-copy .sdlc-flow ol{display:grid;grid-template-columns:1fr;gap:0;list-style:none;padding:0;margin:0}
+.blog-copy .sdlc-flow li{margin:0;padding:0;min-width:0}
+.sdlc-node{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.65rem;background:var(--paper);border:1px solid var(--rule);padding:.8rem;overflow-wrap:anywhere;min-width:0}
+.sdlc-step{display:inline-grid;place-items:center;aspect-ratio:1;background:var(--accent);color:var(--ink);font:500 .84rem/1 var(--f-mono)}
+.sdlc-node strong{display:block;color:var(--ink);margin-bottom:.2rem}
+.sdlc-node p{margin:0}
+.sdlc-arrow{display:block;text-align:center;padding:.1rem;line-height:1.2;color:var(--ink)}
+.sdlc-loop{margin:.75rem 0 0!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.blog-copy code{font-family:var(--f-mono);font-size:.9em;overflow-wrap:anywhere}
+@media(min-width:526px){.sdlc-node{padding:.75rem 1rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Main menu"><a href="./" hreflang="en">Blog</a><a href="../da/blog/anthropic-ai-native-sdlc.html" hreflang="da" lang="da">Læs på dansk</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="en">← All articles</a>
+    <p class="blog-kicker"><span>AI delivery</span> Taras Tsarenko</p>
+    <h1>Anthropic’s AI-native SDLC: from intent to production</h1>
+    <p class="blog-lede">A practical way to organise AI-assisted software delivery, with clear decisions, repeatable tests and feedback from real use.</p>
+  </header>
+  <div class="blog-copy">
+<p>AI can produce code quickly. A team still needs to know whether it solved the right problem, is secure and is ready to release. The rest of software delivery needs to keep up.</p>
+<p>Anthropic’s <a href="https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf?hsLang=en#page=5">AI-native SDLC playbook</a> describes six connected stages: Plan, Design, Build, Test, Deploy and Maintain. The software development lifecycle is that journey from idea to software in use. Each stage feeds evidence to the next. Our practical interpretation below is not an official Anthropic implementation or endorsement.</p>
+<figure class="sdlc-flow" aria-labelledby="sdlc-flow-caption"><figcaption id="sdlc-flow-caption">Six official stages, adapted to a practical delivery loop</figcaption>
+<ol role="list"><li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">01</span><div><strong>Plan</strong><p>Clarify the need and write intent.md. Product owner approves the intent.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">02</span><div><strong>Design</strong><p>Write spec.md with requirements and safeguards. Resolve policy concerns.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">03</span><div><strong>Build</strong><p>Approve plan.md before coding. Implement a small, testable change.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">04</span><div><strong>Test</strong><p>Run software tests and AI evaluations. Failures return to build or design.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">05</span><div><strong>Deploy</strong><p>Review the diff, stage the exact artefact, and obtain release approval.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">06</span><div><strong>Maintain</strong><p>Monitor outcomes, diagnose exceptions and document a new intent.</p></div></div></li></ol>
+<p class="sdlc-loop"><span aria-hidden="true">↺ </span>Evidence from production informs the next planning cycle; a critical failure can pause or reverse the release.</p></figure>
+<h2>Start with intent and design, not implementation</h2>
+<p>Discovery belongs within planning. Product owners and users explore the problem, then record the outcome, scope, constraints and open questions in <code>intent.md</code>. The accountable owner corrects and approves it.</p>
+<p>Next, translate the approved intent into a design specification, often <code>spec.md</code>. Describe the behaviour, integrations, access boundaries, acceptance tests and unresolved risks. Bring in the people responsible for security, compliance and operations where their input is needed. A specification that cannot satisfy a necessary control should not advance.</p>
+<h2>Build in small steps and keep the evidence</h2>
+<p>At the build stage, a coding agent first explores the existing code and produces an implementation plan. The engineer reviews the files to change, sequence, tests and risks before permitting edits. The approved <code>plan.md</code>, actual change and test results belong together in version control. Agent instructions, skills and automated hooks can encode project standards and limit actions.</p>
+<p>Make review easier: show what changed, why it matters and what proves it. An independent agent can check a pull request against its specification; a human still resolves important findings.</p>
+<h2>A fictional example: a returns assistant</h2>
+<p>Imagine a webshop whose staff repeatedly answer return requests. Begin with a narrow intent: help staff prepare accurate replies using the current return policy, without authorising refunds. Discovery identifies common questions and exceptions. Design specifies that order details require scoped access, that the system must ask for missing details, and that unusual cases stay with a person.</p>
+<p>Build a read-only policy and order lookup with a draft response. Write labelled evaluation cases for an eligible return, missing information, an ambiguous policy and an unauthorised order lookup. Ordinary automated tests verify the code and access controls; evaluations measure whether the assistant’s responses meet the agreed expectations. A fluent response with a fabricated entitlement or leaked data must fail. This is a hypothetical illustration, not a CoreAI customer case.</p>
+<h2>Test, release and then learn</h2>
+<p>Continuous integration can run tests and evaluations when code, model configuration or instructions change. Keep stable reference cases and separate exercises for new failures. The release gate should check regression results, critical safety constraints and reviewer findings. Stage the tested version, rehearse rollback and require approval before making it available to real users.</p>
+<p>In operation, observe the agreed measures: correct reply, rejected unsafe request, staff effort, latency or cost. They are candidate metrics, not promised improvements. Limit data collection to what is needed. When a new failure occurs, investigate its cause and turn the lesson into a new test and, if warranted, a new intent.</p>
+<p>That completes the loop. <a href="champion-challenger.html">Champion-challenger testing</a> compares versions; <a href="forward-deployed-engineering.html">forward deployed engineering</a> grounds delivery in users’ work. Start with one habit: each change needs a reason, a test and an accountable owner.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · Copenhagen</span><a href="../#contact">Contact CoreAI</a></footer>
+</body></html>
