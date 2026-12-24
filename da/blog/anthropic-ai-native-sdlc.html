@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropics AI-native SDLC: fra idé til drift | CoreAI</title>
+<meta name="description" content="En praktisk guide til Anthropics AI-native SDLC i seks faser, fra planlægning og design til udvikling, test, udrulning og vedligeholdelse.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/anthropic-ai-native-sdlc.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/anthropic-ai-native-sdlc.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/anthropic-ai-native-sdlc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Anthropics AI-native SDLC: fra idé til drift">
+<meta property="og:description" content="En praktisk guide til Anthropics AI-native SDLC i seks faser, fra planlægning og design til udvikling, test, udrulning og vedligeholdelse.">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/anthropic-ai-native-sdlc.html">
+<meta property="og:locale" content="da_DK">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Anthropics AI-native SDLC: fra idé til drift","description":"En praktisk guide til Anthropics AI-native SDLC i seks faser, fra planlægning og design til udvikling, test, udrulning og vedligeholdelse.","inLanguage":"da","datePublished":"2026-12-24","mainEntityOfPage":"https://www.coreai.dk/da/blog/anthropic-ai-native-sdlc.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"}}</script>
+<style>
+.sdlc-flow{margin:1.55rem 0 1.8rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.sdlc-flow figcaption{font-weight:720;margin-bottom:.75rem}
+.blog-copy .sdlc-flow ol{display:grid;grid-template-columns:1fr;gap:0;list-style:none;padding:0;margin:0}
+.blog-copy .sdlc-flow li{margin:0;padding:0;min-width:0}
+.sdlc-node{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.65rem;background:var(--paper);border:1px solid var(--rule);padding:.8rem;overflow-wrap:anywhere;min-width:0}
+.sdlc-step{display:inline-grid;place-items:center;aspect-ratio:1;background:var(--accent);color:var(--ink);font:500 .84rem/1 var(--f-mono)}
+.sdlc-node strong{display:block;color:var(--ink);margin-bottom:.2rem}
+.sdlc-node p{margin:0}
+.sdlc-arrow{display:block;text-align:center;padding:.1rem;line-height:1.2;color:var(--ink)}
+.sdlc-loop{margin:.75rem 0 0!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.blog-copy code{font-family:var(--f-mono);font-size:.9em;overflow-wrap:anywhere}
+@media(min-width:526px){.sdlc-node{padding:.75rem 1rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Gå til indhold</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Hovedmenu"><a href="./" hreflang="da">Blog</a><a href="../../blog/anthropic-ai-native-sdlc.html" hreflang="en" lang="en">Read in English</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
+    <p class="blog-kicker"><span>AI-leverance</span> Taras Tsarenko</p>
+    <h1>Anthropics AI-native SDLC: fra idé til drift</h1>
+    <p class="blog-lede">En praktisk måde at organisere softwareudvikling med AI på, med tydelige beslutninger, gentagelige test og feedback fra virkelige arbejdsgange.</p>
+  </header>
+  <div class="blog-copy">
+<p>AI kan skrive kode hurtigt. Teamet skal stadig afgøre, om løsningen dækker det rigtige behov, er sikker og klar til udgivelse. Resten af udviklingsprocessen skal kunne følge med.</p>
+<p>Anthropics <a href="https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf?hsLang=en#page=5">AI-native SDLC playbook</a> beskriver seks forbundne faser: planlægning, design, udvikling, test, udrulning og vedligeholdelse. Software Development Lifecycle (SDLC) er rejsen fra idé til software i brug. Guiden ser forløbet som en løkke, hvor hver fase skaber et grundlag for den næste. Den praktiske anvendelse nedenfor er vores fortolkning, ikke en officiel implementering fra Anthropic eller en anbefaling fra virksomheden.</p>
+<figure class="sdlc-flow" aria-labelledby="sdlc-flow-caption"><figcaption id="sdlc-flow-caption">Seks officielle faser, omsat til et praktisk udviklingsforløb</figcaption>
+<ol role="list"><li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">01</span><div><strong>Planlæg</strong><p>Afklar behovet og skriv intent.md. Produktejeren godkender hensigten.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">02</span><div><strong>Design</strong><p>Skriv spec.md med krav og sikkerhed. Afklar uafklarede risici.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">03</span><div><strong>Byg</strong><p>Godkend plan.md, før koden skrives. Byg en lille ændring, der kan testes.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">04</span><div><strong>Test</strong><p>Kør softwaretest og AI-evalueringer. Fejl sendes tilbage til udvikling eller design.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">05</span><div><strong>Udrul</strong><p>Gennemgå ændringen, afprøv den præcise version, og godkend udgivelsen.</p></div></div><span class="sdlc-arrow" aria-hidden="true">↓</span></li>
+<li><div class="sdlc-node"><span class="sdlc-step" aria-hidden="true">06</span><div><strong>Vedligehold</strong><p>Overvåg resultater, undersøg undtagelser, og dokumentér næste behov.</p></div></div></li></ol>
+<p class="sdlc-loop"><span aria-hidden="true">↺ </span>Erfaringerne fra driften styrer næste planlægning. Kritiske fejl kan standse en udrulning eller føre til tilbagerulning.</p></figure>
+<h2>Start med behov og design, ikke kode</h2>
+<p>Behovsafklaringen hører til i planlægningen. Produktejeren og brugerne undersøger problemet og beskriver ønsket resultat, afgrænsninger, vilkår og åbne spørgsmål i <code>intent.md</code>. Produktejeren retter og godkender dokumentet.</p>
+<p>Herefter omsættes den godkendte hensigt til en designspecifikation, ofte <code>spec.md</code>. Beskriv funktionalitet, integrationer, adgang, acceptkriterier og uafklarede risici. Inddrag de sikkerheds-, compliance- og driftsansvarlige, hvor det er nødvendigt. En specifikation, der ikke kan overholde et vigtigt kontrolkrav, skal afklares, før udviklingen fortsætter.</p>
+<h2>Byg i små trin, og bevar dokumentationen</h2>
+<p>I udviklingsfasen undersøger en kodeagent først den eksisterende kode og udarbejder en implementeringsplan. Udvikleren gennemgår filer, rækkefølge, test og risici, før agenten får lov at ændre koden. Den godkendte <code>plan.md</code>, kodeændringerne og testresultaterne bør følges ad i versionsstyringen. Agentinstruktioner, skills og automatiske kontrolpunkter kan fastholde projektets standarder og begrænse handlinger.</p>
+<p>Gør gennemgangen lettere: Vis, hvad der er ændret, hvorfor og hvordan det er testet. En uafhængig agent kan sammenligne en pull request med specifikationen. Vigtige problemer skal stadig afklares af et menneske.</p>
+<h2>Et fiktivt eksempel: en returassistent</h2>
+<p>Forestil jer en webshop, hvor medarbejdere ofte besvarer spørgsmål om returnering. Start med et afgrænset mål: at hjælpe med at skrive korrekte svar ud fra de gældende returregler, uden at godkende tilbagebetalinger. Behovsafklaringen finder typiske spørgsmål og undtagelser. Designet fastlægger, at ordreoplysninger kræver begrænset adgang, at systemet skal spørge efter manglende information, og at usædvanlige sager sendes videre til et menneske.</p>
+<p>Byg opslag i regler og ordredata med læseadgang samt et udkast til svar. Skriv evalueringscases for en gyldig returnering, manglende oplysninger, tvetydige regler og et forsøg på uautoriseret ordreopslag. Almindelige automatiserede test kontrollerer koden og adgangsrettigheder. AI-evalueringerne viser, om svarene lever op til forventningerne. Et overbevisende svar, der opfinder en rettighed eller lækker data, skal afvises. Det er et tænkt eksempel, ikke en kundecase fra CoreAI.</p>
+<h2>Test, udrul, og lær af driften</h2>
+<p>På en CI-server kan test og evalueringer køre, når kode, modelkonfiguration eller instruktioner ændres. Behold et stabilt sæt referencecases, og tilføj nye test, når I opdager fejl. Før udgivelse kontrolleres testresultater, sikkerhedskrav og resultater fra gennemgangen. Afprøv den testede version i et stagingmiljø, øv tilbagerulning, og få en godkendelse, før rigtige brugere får adgang.</p>
+<p>Følg de aftalte mål i driften: korrekte svar, afvisning af usikre anmodninger, medarbejdernes tidsforbrug, svartid eller omkostninger. Det er forslag til mål, ikke lovede forbedringer. Indsaml kun de nødvendige data. Når der opstår en ny fejl, undersøg årsagen, skriv en test, og formulér om nødvendigt et nyt behov.</p>
+<p>Så er løkken lukket. <a href="champion-challenger.html">Champion-challenger-test</a> sammenligner versioner, og <a href="forward-deployed-engineering.html">forward deployed engineering</a> fastholder fokus på brugernes arbejde. Start med én vane: Hver ændring skal have en begrundelse, en test og en ansvarlig ejer.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../#contact">Kontakt CoreAI</a></footer>
+</body></html>

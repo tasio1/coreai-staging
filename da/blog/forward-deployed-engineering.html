@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward deployed engineering: fra AI-demo til dagligt arbejde | CoreAI</title>
+<meta name="description" content="Sådan omsætter forward deployed engineering AI-eksperimenter til driftssikre arbejdsgange gennem behovsafklaring, evaluering, udrulning og overdragelse.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/forward-deployed-engineering.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/forward-deployed-engineering.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/forward-deployed-engineering.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/forward-deployed-engineering.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Forward deployed engineering: fra AI-demo til dagligt arbejde">
+<meta property="og:description" content="Sådan omsætter forward deployed engineering AI-eksperimenter til driftssikre arbejdsgange gennem behovsafklaring, evaluering, udrulning og overdragelse.">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/forward-deployed-engineering.html">
+<meta property="og:locale" content="da_DK">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Forward deployed engineering: fra AI-demo til dagligt arbejde","description":"Sådan omsætter forward deployed engineering AI-eksperimenter til driftssikre arbejdsgange gennem behovsafklaring, evaluering, udrulning og overdragelse.","inLanguage":"da","datePublished":"2026-12-24","mainEntityOfPage":"https://www.coreai.dk/da/blog/forward-deployed-engineering.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"}}</script>
+<style>
+.fde-flow{margin:1.55rem 0 1.8rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.fde-flow figcaption{font-weight:720;margin-bottom:.75rem}
+.blog-copy .fde-flow ol{display:grid;grid-template-columns:1fr;gap:0;list-style:none;padding:0;margin:0}
+.blog-copy .fde-flow li{margin:0;padding:0;min-width:0}
+.fde-node{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.65rem;background:var(--paper);border:1px solid var(--rule);padding:.8rem;overflow-wrap:anywhere;min-width:0}
+.fde-step{display:inline-grid;place-items:center;aspect-ratio:1;background:var(--accent);color:var(--ink);font:500 .84rem/1 var(--f-mono)}
+.fde-node strong{display:block;color:var(--ink);margin-bottom:.2rem}
+.fde-node p{margin:0}
+.fde-arrow{display:block;text-align:center;padding:.1rem;line-height:1.2;color:var(--ink)}
+.fde-loop{margin:.75rem 0 0!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+@media(min-width:526px){.fde-node{padding:.75rem 1rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Gå til indhold</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Hovedmenu"><a href="./" hreflang="da">Blog</a><a href="../../blog/forward-deployed-engineering.html" hreflang="en" lang="en">Read in English</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
+    <p class="blog-kicker"><span>AI-leverance</span> Taras Tsarenko</p>
+    <h1>Forward deployed engineering: fra AI-demo til dagligt arbejde</h1>
+    <p class="blog-lede">Hvorfor AI-teams skal forstå arbejdsgangen, bygge sammen med brugerne og efterlade en løsning, som virksomheden selv kan drive og forbedre.</p>
+  </header>
+  <div class="blog-copy">
+<p>Et supportteam kan allerede bede en AI-assistent om at opsummere en sag. Men arbejdet er ikke færdigt, når resuméet vises. En medarbejder skal stadig tjekke kontrakten, finde den rigtige kunde, afgøre, hvad der må loves, og opdatere sagen. Hvis assistenten ikke passer ind i de trin, skaber den ekstra arbejde i stedet for at fjerne det.</p>
+<p>Her kan forward deployed engineering (FDE) gøre en forskel. Udvikleren arbejder tæt sammen med dem, der skal bruge løsningen, forstår, hvordan arbejdet faktisk foregår, og bygger et system, der passer til det. OpenAI beskriver sin <a href="https://openai.com/business/forward-deployed-engineering/">tilgang til forward deployed engineering</a> som en kombination af kortlægning af arbejdsgange, udvikling sammen med kundens team, test, ibrugtagning og genbrug. Arbejdsformen er vigtigere end titlen.</p>
+<h2>Begynd med problemet, ikke modellen</h2>
+<p>De første spørgsmål handler om arbejdet. Hvilken tilbagevendende opgave tager for lang tid? Hvordan ser et korrekt resultat ud? Hvilke beslutninger kræver et menneske? Hvor findes de pålidelige oplysninger? Observér det virkelige arbejde, notér undtagelserne, og aftal et udgangspunkt for måling, før I vælger arkitektur.</p>
+<p>Nogle gange er en agent ikke den rigtige løsning. Hvis forretningsreglen er entydig, kan almindelig kode eller en simpel integration være bedre. Brug en AI-model til det, der kræver fortolkning af sprog, dokumenter eller tvetydige instruktioner. Lad de systemer, der kan håndhæve fakta og rettigheder, gøre netop det, frem for at lade en prompt huske alle regler.</p>
+<h2>Ét team, korte feedbacksløjfer</h2>
+<p>Når krav, udvikling og drift er adskilt, kan et team skrive specifikationen, et andet bygge løsningen og et tredje opdage undtagelserne i driften. Med forward deployed engineering arbejder fageksperter, udviklere og de driftsansvarlige sammen gennem hele forløbet. Sikkerhed, test og godkendelser er stadig nødvendige, men holdet kan afklare uenigheder, mens løsningen er lille.</p>
+<figure class="fde-flow" aria-labelledby="fde-flow-caption"><figcaption id="fde-flow-caption">Et praktisk udviklingsforløb med løbende feedback</figcaption>
+<ol role="list"><li><div class="fde-node"><span class="fde-step" aria-hidden="true">01</span><div><strong>Forstå</strong><p>Kortlæg arbejdsgangen og aftal succeskriterier.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">02</span><div><strong>Design</strong><p>Aftal AI'ens opgaver og menneskers godkendelser.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">03</span><div><strong>Byg</strong><p>Integrér de nødvendige systemer i en lille løsning.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">04</span><div><strong>Evaluer</strong><p>Test resultater, rettigheder og undtagelser.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">05</span><div><strong>Udrul og overdrag</strong><p>Gennemfør pilot, oplær teamet, og følg op.</p></div></div></li></ol>
+<p class="fde-loop"><span aria-hidden="true">↺ </span>Erfaringer fra driften danner grundlag for næste runde.</p></figure>
+<p>Arbejdsformen passer til en AI-understøttet udviklingsproces. Anthropic forbinder i sin <a href="https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf?hsLang=en#page=5">AI-native SDLC playbook</a> planlægning, design, udvikling, test, udrulning og vedligeholdelse i et kontinuerligt forløb. For FDE er kundens arbejdsgang udgangspunktet, og erfaringerne fra løsningen styrer næste iteration.</p>
+<h2>Et fiktivt eksempel: fejlmeldinger om udstyr</h2>
+<p>Forestil jer et driftsteam, der modtager mails om defekt udstyr. En agent kan identificere udstyret, udtrække fejlbeskrivelsen og foreslå en prioritet. Teamet må aftale, hvilke sager der kræver akut menneskelig handling, hvilke oplysninger agenten må opdatere, og hvornår den skal bede om flere detaljer. Dette er et tænkt eksempel, ikke en kundecase fra CoreAI.</p>
+<p>Begynd i et testmiljø med repræsentative eksempler. Medtag ufuldstændige udstyrsnumre, uklare beskeder og kritiske hændelser. Kontrollér resultaterne mod vedligeholdelsesreglerne. En ny version, der sparer tid, men fejlagtigt markerer en akut hændelse som rutine, skal afvises. Når testen er bestået, kan en lille gruppe medarbejdere gennemgå alle anbefalinger, før I ændrer behandlingen af henvendelserne.</p>
+<h2>Mål overdragelsen, ikke kun demoen</h2>
+<p>En pilot kan måle tiden fra henvendelse til korrekt behandling, antallet af sager, der skal gøres om, og medarbejdernes brug af løsningen, samtidig med at fejl i sikkerhedskritiske beslutninger registreres. Det er forslag til mål, ikke dokumenterede resultater. Indsaml ikke flere personoplysninger end nødvendigt, og aftal, hvem der må se resultaterne. Hvis resultaterne er uklare, så forbedr løsningen, før flere får adgang.</p>
+<p>En god overdragelse betyder, at virksomhedens team kan køre test, forstå integrationen og dens begrænsninger, ændre en godkendt regel, håndtere fejl og vende tilbage til den forrige version. Dokumentation, tydeligt ansvar, overvågning og en plan for support hører med til leverancen. Når nye undtagelser dukker op, tilføjes de til de eksisterende test. <a href="champion-challenger.html">Champion-challenger-test</a> hjælper teamet med at beholde en god version, når den nye ikke er dokumenteret bedre.</p>
+<p>Udviklerens opgave er ikke at gøre sig uundværlig. Opgaven er at efterlade en velfungerende arbejdsgang, de nødvendige kompetencer til at vedligeholde den og et målegrundlag til næste forbedring.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../#contact">Kontakt CoreAI</a></footer>
+</body></html>

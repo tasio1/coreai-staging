@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward deployed engineering: from AI demo to daily work | CoreAI</title>
+<meta name="description" content="How forward deployed engineering turns AI experiments into reliable operational workflows through discovery, evaluation, deployment and handover.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/blog/forward-deployed-engineering.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/forward-deployed-engineering.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/forward-deployed-engineering.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/forward-deployed-engineering.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Forward deployed engineering: from AI demo to daily work">
+<meta property="og:description" content="How forward deployed engineering turns AI experiments into reliable operational workflows through discovery, evaluation, deployment and handover.">
+<meta property="og:url" content="https://www.coreai.dk/blog/forward-deployed-engineering.html">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../da/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Forward deployed engineering: from AI demo to daily work","description":"How forward deployed engineering turns AI experiments into reliable operational workflows through discovery, evaluation, deployment and handover.","inLanguage":"en","datePublished":"2026-12-24","mainEntityOfPage":"https://www.coreai.dk/blog/forward-deployed-engineering.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"}}</script>
+<style>
+.fde-flow{margin:1.55rem 0 1.8rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.fde-flow figcaption{font-weight:720;margin-bottom:.75rem}
+.blog-copy .fde-flow ol{display:grid;grid-template-columns:1fr;gap:0;list-style:none;padding:0;margin:0}
+.blog-copy .fde-flow li{margin:0;padding:0;min-width:0}
+.fde-node{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.65rem;background:var(--paper);border:1px solid var(--rule);padding:.8rem;overflow-wrap:anywhere;min-width:0}
+.fde-step{display:inline-grid;place-items:center;aspect-ratio:1;background:var(--accent);color:var(--ink);font:500 .84rem/1 var(--f-mono)}
+.fde-node strong{display:block;color:var(--ink);margin-bottom:.2rem}
+.fde-node p{margin:0}
+.fde-arrow{display:block;text-align:center;padding:.1rem;line-height:1.2;color:var(--ink)}
+.fde-loop{margin:.75rem 0 0!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+@media(min-width:526px){.fde-node{padding:.75rem 1rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Main menu"><a href="./" hreflang="en">Blog</a><a href="../da/blog/forward-deployed-engineering.html" hreflang="da" lang="da">Læs på dansk</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="en">← All articles</a>
+    <p class="blog-kicker"><span>AI delivery</span> Taras Tsarenko</p>
+    <h1>Forward deployed engineering: from AI demo to daily work</h1>
+    <p class="blog-lede">Why AI delivery teams need to understand the workflow, build alongside users and leave a system people can run and improve.</p>
+  </header>
+  <div class="blog-copy">
+<p>A support team can already ask an AI assistant to summarise a ticket. But the work is not finished when the summary appears. Someone still has to check the contract, find the right account, decide what can be promised and update the case. If the assistant cannot fit those steps, it creates more work instead of removing it.</p>
+<p>That is where forward deployed engineering (FDE) becomes useful. The engineer works closely with the people who will use the solution, understands how their work is actually done and helps build the system that fits it. OpenAI describes its <a href="https://openai.com/business/forward-deployed-engineering/">forward deployed engineering practice</a> in terms of mapping workflows, building with customer teams, testing, production adoption and reuse. The label matters less than the way the work is organised.</p>
+<h2>Start with the problem, not the model</h2>
+<p>The first questions are operational. Which repeated task takes too long? What does a correct outcome look like? Which decisions require a person? Where does the source of truth live? Watch real work, record exceptions and agree on a baseline before choosing an architecture.</p>
+<p>Sometimes the right answer is not an agent. If the business rule is clear, conventional code or a simple integration may be better. Use an AI model where language, documents or ambiguous instructions require interpretation. Keep reliable facts and permissions in systems that can enforce them, rather than expecting a prompt to remember every rule.</p>
+<h2>One team, short feedback loops</h2>
+<p>In a sequential handoff, someone defines requirements, another team builds the system and a third discovers the operational exceptions. In forward deployed engineering, domain experts, engineers and operational owners collaborate throughout the same delivery loop. They still need security reviews, testing and approvals, but disagreements can be resolved while the design is small.</p>
+<figure class="fde-flow" aria-labelledby="fde-flow-caption"><figcaption id="fde-flow-caption">A practical forward deployed delivery loop</figcaption>
+<ol role="list"><li><div class="fde-node"><span class="fde-step" aria-hidden="true">01</span><div><strong>Discover</strong><p>Map the workflow and agree on success.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">02</span><div><strong>Design</strong><p>Decide what AI can do and where humans approve.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">03</span><div><strong>Build</strong><p>Integrate tools and data in a small working slice.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">04</span><div><strong>Evaluate</strong><p>Test outcomes, permissions and exceptions.</p></div></div><span class="fde-arrow" aria-hidden="true">↓</span></li>
+<li><div class="fde-node"><span class="fde-step" aria-hidden="true">05</span><div><strong>Deploy &amp; enable</strong><p>Pilot, train owners, monitor and improve.</p></div></div></li></ol>
+<p class="fde-loop"><span aria-hidden="true">↺ </span>Production evidence feeds the next discovery cycle.</p></figure>
+<p>This approach fits an AI-native software lifecycle. Anthropic's <a href="https://resources.anthropic.com/hubfs/The%20AI-native%20SDLC%20playbook.pdf?hsLang=en#page=5">AI-native SDLC playbook</a> connects planning, design, implementation, testing, deployment and maintenance through a continuous loop. For FDE, the customer's workflow is the starting point and the system's actual outcomes guide the next iteration.</p>
+<h2>A fictional example: maintenance requests</h2>
+<p>Imagine a facilities team receiving emails about broken equipment. An agent could identify the asset, extract the issue and suggest a priority. The team must agree which cases need urgent human attention, which records can be updated and when missing details require a clarification. This is an illustrative scenario, not a CoreAI customer case.</p>
+<p>Start in a test environment with representative examples. Include incomplete asset IDs, ambiguous requests and high-risk incidents. Verify against the maintenance policy. A proposed release that saves time but incorrectly marks an urgent incident as routine should fail. Once the tests pass, let a small group review every recommendation before changing how requests are handled.</p>
+<h2>Measure the handover, not just the demo</h2>
+<p>A useful pilot measures time from request to correct handling, rework and adoption alongside safety failures. These are proposed metrics, not claimed results. Instrument the workflow without collecting more personal data than needed; agree on who may see the evidence. When the evidence is mixed, improve the system before expanding access.</p>
+<p>A successful handover means the local team can run tests, understand the integration and its limits, change an approved rule, respond to a failure and roll back. Documentation, ownership, monitoring and a support path belong in the delivered system. As real exceptions appear, add them to the regression tests. <a href="champion-challenger.html">Champion-challenger testing</a> helps a team keep a reliable version when a new one is not demonstrably better.</p>
+<p>The engineer's job is not to stay indispensable. It is to leave behind a working workflow, the skills to maintain it and evidence that guides the next change.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · Copenhagen</span><a href="../#contact">Contact CoreAI</a></footer>
+</body></html>
