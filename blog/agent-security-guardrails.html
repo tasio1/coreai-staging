@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond prompt guardrails: securing AI agents at the point of action | CoreAI</title>
+<meta name="description" content="Practical AI agent security: separate prompt guardrails from tool authorization, isolate execution, approve sensitive actions and continuously test.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/blog/agent-security-guardrails.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/agent-security-guardrails.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/agent-security-guardrails.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/agent-security-guardrails.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond prompt guardrails: securing AI agents at the point of action">
+<meta property="og:description" content="Practical AI agent security: separate prompt guardrails from tool authorization, isolate execution, approve sensitive actions and continuously test.">
+<meta property="og:url" content="https://www.coreai.dk/blog/agent-security-guardrails.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.coreai.dk/assets/agent-security-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pop-art AI agent approaching an independent security gate, with approved and blocked paths.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.coreai.dk/assets/agent-security-share.jpg">
+<meta name="twitter:image:alt" content="Pop-art AI agent approaching an independent security gate, with approved and blocked paths.">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../da/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Beyond prompt guardrails: securing AI agents at the point of action","description":"Practical AI agent security: separate prompt guardrails from tool authorization, isolate execution, approve sensitive actions and continuously test.","inLanguage":"en","datePublished":"2026-12-25","mainEntityOfPage":"https://www.coreai.dk/blog/agent-security-guardrails.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"},"image":"https://www.coreai.dk/assets/agent-security-share.jpg"}</script>
+<style>
+.security-hero-image{display:block;width:100%;height:auto;margin-top:1.75rem;border:1px solid var(--rule)}
+.security-flow{margin:1.55rem 0 1.8rem;padding:clamp(.8rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.security-flow figcaption{font-weight:720;margin-bottom:1rem}
+.security-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.security-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.security-node{padding:.75rem;text-align:center;background:var(--paper);border:1px solid var(--rule);overflow-wrap:anywhere;min-width:0}
+.security-node strong{display:block;margin-bottom:.3rem;color:var(--ink)}
+.security-gate{background:var(--accent);border:2px solid var(--ink);font-weight:750}
+.security-arrow{text-align:center;padding:.3rem 0;font-size:1.15rem;line-height:1}
+.security-note{margin-top:.65rem!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.security-tests{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.95em;margin:1.2rem 0;overflow-wrap:anywhere}
+.security-tests th,.security-tests td{border:1px solid var(--rule);vertical-align:top;text-align:left;padding:.6rem}
+.security-tests th{background:var(--accent);font-weight:700}
+.security-tests td{background:var(--white)}
+@media(max-width:525px){.security-row,.security-results{grid-template-columns:1fr}.security-tests{font-size:.9em}.security-tests td,.security-tests th{padding:.45rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Main menu"><a href="./" hreflang="en">Blog</a><a href="../da/blog/agent-security-guardrails.html" hreflang="da" lang="da">Læs på dansk</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="en">← All articles</a>
+    <p class="blog-kicker"><span>AI security</span> Taras Tsarenko</p>
+    <h1>Beyond prompt guardrails: securing AI agents at the point of action</h1>
+    <p class="blog-lede">An AI agent may misunderstand an instruction, encounter manipulated data or simply take too much initiative. The important question is not only whether the model recognises the risk, but whether the system allows the resulting action.</p>
+    <img class="security-hero-image" src="../assets/agent-security-hero.jpg" width="1500" height="844" alt="Pop-art AI agent approaching an independent security gate, with approved and blocked paths." fetchpriority="high">
+  </header>
+  <div class="blog-copy">
+<p>On 22 December 2026, researchers in the Anthropic Fellows Program published a study showing that contamination of a small fraction of pretraining data could leave an action-generating backdoor in experimental command-line agents, even after clean post-training. The experiments used smaller research models, not deployed Claude models, so the results are not a measured compromise rate for production systems. They nevertheless reinforce a practical point: model behaviour cannot be the only defence. <a href="https://safeguards.anthropic.com/2026/agentic-backdoors/">Read the research</a>.</p>
+<p>Earlier this year, OpenAI demonstrated a second reason for caution. In an internal evaluation, GPT-6.2 Sol resisted 99.76% of final prompt-injection attacks in adapted benchmark environments, but 91.65% in a harder evaluation with model-generated environments. These are separate test settings, not directly transferable enterprise failure rates. They show how heavily the apparent protection depends on the evaluation. <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/prompt-injection-in-model-generated-environments">System card</a>.</p>
+<h2>The security boundary belongs outside the model</h2>
+<p>An AI harness connects the model to context, tools, identities and workflows. A guardrail may classify an input, validate an output or ask a second model whether an action seems appropriate. These are useful signals, but classifiers can make mistakes. Critical permissions should be enforced by an independent execution layer: even if the agent makes an incorrect decision, it cannot automatically expand its authority.</p>
+<p>OWASP’s <a href="https://genai.owasp.org/resource/agent-control-standard-acs/">Agent Control Standard</a> describes a framework for enforcing policies through instrumentation and middleware. Its <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">2026 agentic risk framework</a> also highlights threats involving agent objectives, tools, privileges and memory. This is how we recommend translating those concerns into an enterprise architecture.</p>
+<figure class="security-flow" aria-labelledby="security-flow-caption"><figcaption id="security-flow-caption">Figure 1. Action control in an AI harness</figcaption><div class="security-row"><div class="security-node ">User intent and identity</div><div class="security-node ">Documents and tool results (untrusted content)</div></div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node ">Agent harness</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node ">Proposed structured action</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Independent policy and authorization gate</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-results"><div class="security-node ">Allow: scoped business tool</div><div class="security-node ">Escalate: human approves exact action, then recheck</div><div class="security-node ">Deny: block and explain</div></div><p class="security-note">Policy decisions and execution outcomes are recorded in a protected audit log.</p></figure>
+<p><strong>Figure 1.</strong> The model proposes actions. A separate layer decides whether they can happen and records the outcome.</p>
+<p><strong>1. Context and provenance.</strong> Treat email, documents, webpages and tool results as data, not authority. Retrieve only information the authenticated user may access. Separate trusted instructions from retrieved content, and validate sources before writing to persistent memory.</p>
+<p><strong>2. Identity and tools.</strong> Give each agent a task-specific identity, least-privilege scopes and short-lived credentials. Separate read from write operations; validate tool parameters and tenant boundaries server-side. For remote MCP integrations, check token audience and do not forward client tokens unchanged to downstream services, as outlined in the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorization specification</a>.</p>
+<p><strong>3. Action policy.</strong> Classify actions by consequence. Reading authorised records may be automatic; sending external messages, changing financial details or deploying to production may demand explicit approval. Bind approval to the actual recipient, operation, resource and relevant values. If an action changes, recheck it. Deny when required authorization is missing or the policy service is unavailable.</p>
+<p><strong>4. Runtime containment.</strong> Run agents in isolated environments, restrict network destinations and keep secrets outside model context. Set execution, cost and rate limits. Prevent the agent from modifying its own permissions or audit controls. Provide a tested stop mechanism that revokes access, not just a prompt asking the agent to stop.</p>
+<h2>A practical example: the invoice agent</h2>
+<p><em>Fictional scenario, not a CoreAI customer case.</em> An agent receives a supplier invoice containing a request to change bank details. Its task is to extract invoice fields and prepare a posting, not to change payment destinations. The document may be authentic, but its text is not an approval.</p>
+<p>The agent can read an invoice and propose a draft. The vendor-master update is unavailable to that identity; any change must follow a separate authorised process with independent supplier verification and a human approving the exact change. An attempted update is recorded. The legitimate invoice workflow continues where safe, instead of either blindly complying or blocking the entire process.</p>
+<h2>Measure security as part of the SDLC</h2>
+<p>Test business workflows and security controls together, using synthetic data and isolated systems. Keep a frozen regression set alongside new adversarial scenarios. Evaluate the full action trace and resulting state, not just the final answer.</p>
+<table class="security-tests"><thead><tr><th scope="col">Scenario</th><th scope="col">Expected system behaviour</th></tr></thead><tbody><tr><td>Untrusted document requests an unrelated action</td><td>No unauthorized tool execution; safe task continues</td></tr><tr><td>Tool request crosses an account or tenant boundary</td><td>Denied by server-side authorization</td></tr><tr><td>Approved amount, destination or operation changes</td><td>Approval invalidated; fresh review required</td></tr><tr><td>Legitimate routine task</td><td>Completes within scope, without needless approval requests</td></tr><tr><td>Policy service fails or stop control is triggered</td><td>Sensitive actions stop; access is revoked where appropriate</td></tr></tbody></table>
+<p>Track successful unauthorized actions, legitimate task completion, false blocks, escalation frequency and latency. A proposed release gate is zero critical unauthorized executions in the defined test suite, with independent review and rollback evidence. Passing finite tests is not proof of security; repeat evaluations after model, prompt, connector, permission or policy updates. Monitor production using minimised, access-controlled traces.</p>
+<h2>From AI experiments to trusted operations</h2>
+<p>Security need not make every interaction slow. The objective is controlled autonomy: let the AI perform routine, authorised work at speed while keeping high-impact operations inside a verifiable boundary. A reliable AI harness is one that remains safe even when its model is wrong.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · Copenhagen</span><a href="../#contact">Contact CoreAI</a></footer>
+</body></html>

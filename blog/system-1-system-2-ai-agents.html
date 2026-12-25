@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System 1 and System 2: why AI agents need two speeds | CoreAI</title>
+<meta name="description" content="Apply Kahneman’s fast and slow thinking as an AI design analogy: task routing, adaptive reasoning, multi-agent research and evaluation.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/blog/system-1-system-2-ai-agents.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/system-1-system-2-ai-agents.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/system-1-system-2-ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/system-1-system-2-ai-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="System 1 and System 2: why AI agents need two speeds">
+<meta property="og:description" content="Apply Kahneman’s fast and slow thinking as an AI design analogy: task routing, adaptive reasoning, multi-agent research and evaluation.">
+<meta property="og:url" content="https://www.coreai.dk/blog/system-1-system-2-ai-agents.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.coreai.dk/assets/system-1-2-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pop-art routing switch directing rapid routine work and deliberate research toward a common validation gate.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.coreai.dk/assets/system-1-2-share.jpg">
+<meta name="twitter:image:alt" content="Pop-art routing switch directing rapid routine work and deliberate research toward a common validation gate.">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../da/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"System 1 and System 2: why AI agents need two speeds","description":"Apply Kahneman’s fast and slow thinking as an AI design analogy: task routing, adaptive reasoning, multi-agent research and evaluation.","inLanguage":"en","datePublished":"2026-12-25","mainEntityOfPage":"https://www.coreai.dk/blog/system-1-system-2-ai-agents.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"},"image":"https://www.coreai.dk/assets/system-1-2-share.jpg"}</script>
+<style>
+.security-hero-image{display:block;width:100%;height:auto;margin-top:1.75rem;border:1px solid var(--rule)}
+.security-flow{margin:1.55rem 0 1.8rem;padding:clamp(.8rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.security-flow figcaption{font-weight:720;margin-bottom:1rem}
+.security-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.security-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.security-node{padding:.75rem;text-align:center;background:var(--paper);border:1px solid var(--rule);overflow-wrap:anywhere;min-width:0}
+.security-node strong{display:block;margin-bottom:.3rem;color:var(--ink)}
+.security-gate{background:var(--accent);border:2px solid var(--ink);font-weight:750}
+.security-arrow{text-align:center;padding:.3rem 0;font-size:1.15rem;line-height:1}
+.security-note{margin-top:.65rem!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.security-tests{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.95em;margin:1.2rem 0;overflow-wrap:anywhere}
+.security-tests th,.security-tests td{border:1px solid var(--rule);vertical-align:top;text-align:left;padding:.6rem}
+.security-tests th{background:var(--accent);font-weight:700}
+.security-tests td{background:var(--white)}
+@media(max-width:525px){.security-row,.security-results{grid-template-columns:1fr}.security-tests{font-size:.9em}.security-tests td,.security-tests th{padding:.45rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Main menu"><a href="./" hreflang="en">Blog</a><a href="../da/blog/system-1-system-2-ai-agents.html" hreflang="da" lang="da">Læs på dansk</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="en">← All articles</a>
+    <p class="blog-kicker"><span>AI architecture</span> Taras Tsarenko</p>
+    <h1>System 1 and System 2: why AI agents need two speeds</h1>
+    <p class="blog-lede">Not every task deserves the most expensive reasoning model. The real advantage of an AI harness is knowing when to act quickly, when to investigate and when to stop.</p>
+    <img class="security-hero-image" src="../assets/system-1-2-hero.jpg" width="1500" height="844" alt="Pop-art routing switch directing rapid routine work and deliberate research toward a common validation gate." fetchpriority="high">
+  </header>
+  <div class="blog-copy">
+<p>Imagine asking an AI assistant two questions: “What is the status of this ticket?” and “Why do we keep experiencing the same failure across three systems?” They arrive in the same chat window. They require entirely different ways of working. One needs a trustworthy lookup. The other needs evidence, investigation and judgment.</p>
+<p>In his <a href="https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf">2002 Nobel lecture</a>, Daniel Kahneman described the distinction between intuitive and deliberate human judgment, using the labels System 1 and System 2 introduced by Keith Stanovich and Richard West. System 1 is fast and automatic; System 2 requires more attention and effort. It is an analogy for designing AI systems, not a claim that language models have human cognition.</p>
+<h2>From psychology to engineering</h2>
+<p>AI products now expose mechanisms that resemble this distinction at the engineering level. OpenAI’s <a href="https://openai.com/index/gpt-5-system-card/">GPT-5 system card</a> described a real-time router selecting between faster and deeper-reasoning models. Today OpenAI’s <a href="https://developers.openai.com/api/docs/guides/reasoning">reasoning API</a> exposes configurable effort, while Anthropic’s <a href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">adaptive thinking</a> can vary reasoning within a model and across tool-using steps.</p>
+<p>The balance is moving quickly. In a recent December 2026 release, OpenAI reported that GPT-6.1 Sol matched GPT-6 Astra on the DeepSWE 1.1 software-engineering benchmark at approximately one-fifth of the cost. On its scientific research benchmark, Astra still achieved the highest result among the models tested. These are vendor-reported evaluation results, not a guarantee of savings on your workload. <a href="https://openai.com/index/introducing-gpt-6-1-sol/">Release and benchmark details</a>.</p>
+<h2>Design a harness, not just a model selector</h2>
+<p>We recommend treating fast and deliberate work as two execution paths within one AI harness. The router should consider complexity, evidence availability, ambiguity, consequences of errors, user intent and available budget. A short prompt can be high-risk, and a long task can be routine.</p>
+<figure class="security-flow" aria-labelledby="security-flow-caption"><figcaption id="security-flow-caption">Two execution paths, shared validation</figcaption><div class="security-node ">Task and context</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Router: complexity, evidence, risk</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-row"><div class="security-node ">System 1: retrieve, classify, execute scoped routine workflow</div><div class="security-node ">System 2: plan, research, reason, verify</div></div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node ">Validate evidence and result</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Independent action authorization</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-row"><div class="security-node ">Within scope: return result or permitted action</div><div class="security-node ">Missing approval or budget exhausted: clarify or escalate</div></div><p class="security-note">Insufficient evidence → System 2 (within budget). Record outcome, cost and latency.</p></figure>
+<p><strong>Figure 1.</strong> One routing policy, two execution paths, shared validation and authorization. A bounded fallback allows routine work to escalate instead of guessing.</p>
+<p><strong>System 1: the fast path.</strong> Read a status from a system of record, classify a standard ticket or submit a safely validated, authorized routine action. Prefer a deterministic rule, direct tool call or efficient model at low effort. A result still needs basic checks; speed is not an excuse to trust stale data.</p>
+<p><strong>System 2: the deliberate path.</strong> Define the question, identify missing evidence, search authoritative sources, inspect conflicting observations and test hypotheses. Use deeper reasoning or specialized agents where useful, with an explicit budget and a stopping condition. Report what cannot be confirmed instead of inventing an answer.</p>
+<h2>Research illustrates the difference</h2>
+<p>Anthropic’s <a href="https://www.anthropic.com/research/multi-agent-research-system">multi-agent Research architecture</a> uses a lead agent and parallel workers investigating independent questions. In its internal evaluation, an Opus 4 lead with Sonnet 4 workers scored 90.2% higher than a single Opus 4 agent. The same report says multi-agent workflows used around 15 times the tokens of ordinary chat interactions in its data. These are different measured comparisons in Anthropic’s workload, not universal multipliers; they show why depth should be selected rather than applied everywhere.</p>
+<p>Consider a <em>fictional example</em> in an IT service desk. A user asks whether a scheduled integration completed. System 1 queries its recorded status and timestamp. If the run failed repeatedly and the user asks for root cause, System 2 gathers logs, change history and dependency health, separates explanations from evidence, and recommends the next test. Neither route gains permission to modify a production environment simply because it has reached a credible conclusion.</p>
+<h2>The real metric is successful work, not tokens</h2>
+<p>Routing itself needs evaluation. Research such as <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html">RouteLLM, ICLR 2025</a> demonstrates the feasibility of learning when to send a request to a more capable model; the authors reported more than a twofold cost reduction on their public benchmark evaluations without measured quality loss. That is a research result, not a promised business outcome.</p>
+<p>Start with a frozen set of representative tasks and known outcomes. Compare the fastest safe configuration, deepest configuration and adaptive router under the same test conditions. Measure verified task completion, under-routing of difficult cases, unnecessary escalation, end-to-end p95 latency and cost per successful task, including retries, tools, fallback calls and human review. Keep critical authorization failures at zero in the defined release suite. A good router is calibrated on evidence, not on the model’s self-reported confidence alone.</p>
+<h2>Two speeds, one standard</h2>
+<p>An AI system should spend more effort when doing so creates more value, not just because it can. Its fast path keeps everyday workflows efficient. Its deliberate path protects quality on unfamiliar or complex work. Both remain governed by the same security boundaries. Start small, measure outcome quality per unit of cost and let the routing policy improve as the evidence changes.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · Copenhagen</span><a href="../#contact">Contact CoreAI</a></footer>
+</body></html>
