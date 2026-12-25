@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System 1 og System 2: derfor har AI-agenter brug for to hastigheder | CoreAI</title>
+<meta name="description" content="Sådan kan System 1 og System 2 inspirere routing, adaptiv analyse, research-agenter og evaluering i et AI-harness.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/system-1-system-2-ai-agents.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/system-1-system-2-ai-agents.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/system-1-system-2-ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/system-1-system-2-ai-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="System 1 og System 2: derfor har AI-agenter brug for to hastigheder">
+<meta property="og:description" content="Sådan kan System 1 og System 2 inspirere routing, adaptiv analyse, research-agenter og evaluering i et AI-harness.">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/system-1-system-2-ai-agents.html">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://www.coreai.dk/assets/system-1-2-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="En routingkontakt i popart-stil leder hurtigt rutinearbejde og grundig research mod en fælles valideringsport.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.coreai.dk/assets/system-1-2-share.jpg">
+<meta name="twitter:image:alt" content="En routingkontakt i popart-stil leder hurtigt rutinearbejde og grundig research mod en fælles valideringsport.">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"System 1 og System 2: derfor har AI-agenter brug for to hastigheder","description":"Sådan kan System 1 og System 2 inspirere routing, adaptiv analyse, research-agenter og evaluering i et AI-harness.","inLanguage":"da","datePublished":"2026-12-25","mainEntityOfPage":"https://www.coreai.dk/da/blog/system-1-system-2-ai-agents.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"},"image":"https://www.coreai.dk/assets/system-1-2-share.jpg"}</script>
+<style>
+.security-hero-image{display:block;width:100%;height:auto;margin-top:1.75rem;border:1px solid var(--rule)}
+.security-flow{margin:1.55rem 0 1.8rem;padding:clamp(.8rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.security-flow figcaption{font-weight:720;margin-bottom:1rem}
+.security-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.security-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.security-node{padding:.75rem;text-align:center;background:var(--paper);border:1px solid var(--rule);overflow-wrap:anywhere;min-width:0}
+.security-node strong{display:block;margin-bottom:.3rem;color:var(--ink)}
+.security-gate{background:var(--accent);border:2px solid var(--ink);font-weight:750}
+.security-arrow{text-align:center;padding:.3rem 0;font-size:1.15rem;line-height:1}
+.security-note{margin-top:.65rem!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.security-tests{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.95em;margin:1.2rem 0;overflow-wrap:anywhere}
+.security-tests th,.security-tests td{border:1px solid var(--rule);vertical-align:top;text-align:left;padding:.6rem}
+.security-tests th{background:var(--accent);font-weight:700}
+.security-tests td{background:var(--white)}
+@media(max-width:525px){.security-row,.security-results{grid-template-columns:1fr}.security-tests{font-size:.9em}.security-tests td,.security-tests th{padding:.45rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Gå til indhold</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Hovedmenu"><a href="./" hreflang="da">Blog</a><a href="../../blog/system-1-system-2-ai-agents.html" hreflang="en" lang="en">Read in English</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
+    <p class="blog-kicker"><span>AI-arkitektur</span> Taras Tsarenko</p>
+    <h1>System 1 og System 2: derfor har AI-agenter brug for to hastigheder</h1>
+    <p class="blog-lede">Ikke alle opgaver kræver den dyreste model. Styrken ved et AI-harness er at vide, hvornår systemet skal handle hurtigt, hvornår det skal undersøge noget nærmere, og hvornår det skal stoppe.</p>
+    <img class="security-hero-image" src="../../assets/system-1-2-hero.jpg" width="1500" height="844" alt="En routingkontakt i popart-stil leder hurtigt rutinearbejde og grundig research mod en fælles valideringsport." fetchpriority="high">
+  </header>
+  <div class="blog-copy">
+<p>Forestil dig, at du stiller en AI-assistent to spørgsmål: ”Hvad er status på denne sag?” og ”Hvorfor oplever vi den samme fejl i tre forskellige systemer?” De kommer i samme chatvindue, men kræver helt forskellige arbejdsmetoder. Det første kræver et pålideligt opslag. Det andet kræver dokumentation, undersøgelse og vurdering.</p>
+<p>I sin <a href="https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf">Nobelforelæsning fra 2002</a> beskrev Daniel Kahneman forskellen mellem intuitiv og bevidst menneskelig vurdering med betegnelserne System 1 og System 2 fra Keith Stanovich og Richard West. System 1 er hurtigt og automatisk, mens System 2 kræver mere opmærksomhed og indsats. Vi bruger det som inspiration til systemdesign, ikke som en påstand om, at sprogmodeller har menneskelig kognition.</p>
+<h2>Fra psykologi til AI-arkitektur</h2>
+<p>AI-produkter tilbyder i dag funktioner, der ligner denne opdeling på et teknisk niveau. I <a href="https://openai.com/index/gpt-5-system-card/">systemkortet for GPT-5</a> beskrev OpenAI en router, der i realtid valgte mellem hurtige modeller og modeller til dybere analyse. I dag tilbyder OpenAI’s <a href="https://developers.openai.com/api/docs/guides/reasoning">reasoning-API</a> indstilling af ræsonnementets omfang, mens Anthropics <a href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">adaptive thinking</a> kan variere analyseindsatsen i den enkelte model og mellem værktøjskald.</p>
+<p>Balancen ændrer sig hurtigt. I en offentliggørelse fra december 2026 rapporterede OpenAI, at GPT-6.1 Sol matchede GPT-6 Astra på softwareudviklingsbenchmarken DeepSWE 1.1 til cirka en femtedel af omkostningen. På virksomhedens benchmark for videnskabelig forskning havde Astra stadig den højeste score blandt de testede modeller. Det er leverandørens evalueringsresultater, ikke en garanti for besparelser i din virksomhed. <a href="https://openai.com/index/introducing-gpt-6-1-sol/">Lancering og benchmarkresultater</a>.</p>
+<h2>Design et AI-harness, ikke kun en modelrouter</h2>
+<p>Vi anbefaler at behandle hurtigt og grundigt arbejde som to forløb i ét AI-harness. Routeren skal tage højde for kompleksitet, tilgængelig dokumentation, tvetydighed, konsekvenser ved fejl, brugerens hensigt og det tilgængelige budget. En kort instruktion kan indebære stor risiko, og en lang opgave kan være rutine.</p>
+<figure class="security-flow" aria-labelledby="security-flow-caption"><figcaption id="security-flow-caption">To arbejdsforløb, fælles validering</figcaption><div class="security-node ">Opgave og kontekst</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Router: kompleksitet, dokumentation, risiko</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-row"><div class="security-node ">System 1: opslag, klassificering og afgrænset rutinehandling</div><div class="security-node ">System 2: planlæg, undersøg, analysér og verificér</div></div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node ">Validér dokumentation og resultat</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Uafhængig autorisation af handling</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-row"><div class="security-node ">Inden for mandat: returnér resultat eller tilladt handling</div><div class="security-node ">Mangler godkendelse eller budget slut: afklar eller eskalér</div></div><p class="security-note">Utilstrækkelig dokumentation → System 2 (inden for budget). Registrér resultat, pris og svartid.</p></figure>
+<p><strong>Figur 1.</strong> Én routingpolitik, to arbejdsforløb, fælles validering og autorisation. Et afgrænset fallback gør det muligt at eskalere rutinearbejde i stedet for at gætte.</p>
+<p><strong>System 1: det hurtige forløb.</strong> Hent status fra et autoritativt system, klassificér en standardsag, eller udfør en autoriseret rutinehandling efter validering. Brug helst en deterministisk regel, et direkte værktøjskald eller en effektiv model med lav analyseindsats. Resultatet skal stadig kontrolleres; hastighed er ingen undskyldning for at stole på forældede data.</p>
+<p><strong>System 2: det grundige forløb.</strong> Definér spørgsmålet, identificér manglende dokumentation, søg i pålidelige kilder, undersøg modstridende observationer og test hypoteser. Brug dybere analyse eller specialiserede agenter, når det gavner opgaven, med et eksplicit budget og en stopbetingelse. Fortæl, hvad der ikke kan bekræftes, i stedet for at opfinde et svar.</p>
+<h2>Research viser forskellen</h2>
+<p>Anthropics <a href="https://www.anthropic.com/research/multi-agent-research-system">multi-agent research-arkitektur</a> anvender en koordinerende agent og parallelle agenter, som undersøger uafhængige spørgsmål. I deres interne evaluering opnåede en Opus 4-agent med Sonnet 4-underagenter et resultat, der var 90,2 % højere end en enkelt Opus 4-agent. Samme rapport viste, at multi-agent-forløb brugte cirka 15 gange så mange tokens som almindelige chats i deres data. Tallene er forskellige sammenligninger fra Anthropics egne arbejdsopgaver og gælder ikke universelt. De viser, hvorfor grundig analyse skal vælges til frem for altid at være aktiveret.</p>
+<p>Forestil dig et <em>fiktivt eksempel</em> fra en IT-servicedesk. En bruger spørger, om en planlagt integration er gennemført. System 1 henter status og tidsstempel. Hvis integrationen fejler gentagne gange, og brugeren ønsker en årsagsanalyse, samler System 2 logs, ændringshistorik og oplysninger om afhængige systemer, skelner forklaringer fra dokumentation og foreslår den næste test. Ingen af forløbene får ret til at ændre produktionen, blot fordi analysen virker troværdig.</p>
+<h2>Mål gennemført arbejde, ikke bare tokens</h2>
+<p>Routeren skal selv evalueres. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html">RouteLLM, ICLR 2025</a> viser, at man kan lære en router, hvornår en opgave skal sendes til en stærkere model. Forskerne rapporterede mere end en halvering af omkostningerne på deres offentlige benchmarks uden målt kvalitetstab. Det er et forskningsresultat, ikke en garanteret besparelse for virksomheden.</p>
+<p>Begynd med et fast sæt repræsentative opgaver med kendte forventede resultater. Sammenlign den hurtigste sikre konfiguration, den mest grundige konfiguration og den adaptive router under de samme testbetingelser. Mål verificeret opgavegennemførelse, svære opgaver der fejlagtigt sendes ad den hurtige vej, unødige eskaleringer, samlet p95-svartid og omkostning pr. korrekt løst opgave, inklusive gentagelser, værktøjer, fallback og menneskelig gennemgang. Hold antallet af kritiske autorisationsfejl på nul i den definerede testsuite. En god router kalibreres på dokumenterede resultater, ikke blot modellens egen vurdering af sikkerhed i svaret.</p>
+<h2>To hastigheder, én standard</h2>
+<p>Et AI-system skal bruge mere analyse, når det giver mere værdi, ikke bare fordi det kan. Det hurtige forløb gør hverdagsopgaver effektive. Det grundige forløb beskytter kvaliteten ved ukendte eller komplekse opgaver. Begge følger de samme sikkerhedsgrænser. Begynd småt, mål kvalitet i forhold til omkostning, og forbedr routingpolitikken, når dokumentationen ændrer sig.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../#contact">Kontakt CoreAI</a></footer>
+</body></html>
