@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mere end prompt-guardrails: sådan sikrer vi AI-agenters handlinger | CoreAI</title>
+<meta name="description" content="Praktisk sikkerhed for AI-agenter: adgangskontrol, godkendelser, isoleret udførelse og løbende sikkerhedstests.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/agent-security-guardrails.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/agent-security-guardrails.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/agent-security-guardrails.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/agent-security-guardrails.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mere end prompt-guardrails: sådan sikrer vi AI-agenters handlinger">
+<meta property="og:description" content="Praktisk sikkerhed for AI-agenter: adgangskontrol, godkendelser, isoleret udførelse og løbende sikkerhedstests.">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/agent-security-guardrails.html">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://www.coreai.dk/assets/agent-security-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-agent i popart-stil foran en uafhængig sikkerhedsport med tilladte og afviste veje.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.coreai.dk/assets/agent-security-share.jpg">
+<meta name="twitter:image:alt" content="AI-agent i popart-stil foran en uafhængig sikkerhedsport med tilladte og afviste veje.">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mere end prompt-guardrails: sådan sikrer vi AI-agenters handlinger","description":"Praktisk sikkerhed for AI-agenter: adgangskontrol, godkendelser, isoleret udførelse og løbende sikkerhedstests.","inLanguage":"da","datePublished":"2026-12-25","mainEntityOfPage":"https://www.coreai.dk/da/blog/agent-security-guardrails.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"},"image":"https://www.coreai.dk/assets/agent-security-share.jpg"}</script>
+<style>
+.security-hero-image{display:block;width:100%;height:auto;margin-top:1.75rem;border:1px solid var(--rule)}
+.security-flow{margin:1.55rem 0 1.8rem;padding:clamp(.8rem,3vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.42;font-size:1rem}
+.security-flow figcaption{font-weight:720;margin-bottom:1rem}
+.security-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.security-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.security-node{padding:.75rem;text-align:center;background:var(--paper);border:1px solid var(--rule);overflow-wrap:anywhere;min-width:0}
+.security-node strong{display:block;margin-bottom:.3rem;color:var(--ink)}
+.security-gate{background:var(--accent);border:2px solid var(--ink);font-weight:750}
+.security-arrow{text-align:center;padding:.3rem 0;font-size:1.15rem;line-height:1}
+.security-note{margin-top:.65rem!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.security-tests{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.95em;margin:1.2rem 0;overflow-wrap:anywhere}
+.security-tests th,.security-tests td{border:1px solid var(--rule);vertical-align:top;text-align:left;padding:.6rem}
+.security-tests th{background:var(--accent);font-weight:700}
+.security-tests td{background:var(--white)}
+@media(max-width:525px){.security-row,.security-results{grid-template-columns:1fr}.security-tests{font-size:.9em}.security-tests td,.security-tests th{padding:.45rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Gå til indhold</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Hovedmenu"><a href="./" hreflang="da">Blog</a><a href="../../blog/agent-security-guardrails.html" hreflang="en" lang="en">Read in English</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
+    <p class="blog-kicker"><span>AI-sikkerhed</span> Taras Tsarenko</p>
+    <h1>Mere end prompt-guardrails: sådan sikrer vi AI-agenters handlinger</h1>
+    <p class="blog-lede">En AI-agent kan misforstå en instruktion, møde manipulerede data eller tage for meget initiativ. Det afgørende er ikke kun, om modellen genkender risikoen, men om systemet tillader den handling, der følger.</p>
+    <img class="security-hero-image" src="../../assets/agent-security-hero.jpg" width="1500" height="844" alt="AI-agent i popart-stil foran en uafhængig sikkerhedsport med tilladte og afviste veje." fetchpriority="high">
+  </header>
+  <div class="blog-copy">
+<p>Den 22. december 2026 offentliggjorde forskere fra Anthropic Fellows Program et studie. De viste, at manipulation af en lille del af træningsdata kunne efterlade en bagdør i eksperimentelle AI-agenter til kommandolinjen, selv efter efterfølgende træning med rene data. Forsøgene omfattede mindre forskningsmodeller, ikke Claude-modeller i produktion. Resultaterne er derfor ikke en måling af risikoen i produktionssystemer. De understreger dog, hvorfor modellens adfærd ikke må være det eneste forsvar. <a href="https://safeguards.anthropic.com/2026/agentic-backdoors/">Læs studiet</a>.</p>
+<p>Tidligere i år viste OpenAI, hvor meget konteksten betyder. I en intern evaluering modstod GPT-6.2 Sol 99,76 % af de endelige prompt-injection-angreb i tilpassede benchmarkmiljøer, men 91,65 % i en sværere evaluering med modelgenererede miljøer. Det er forskellige testmiljøer, og tallene kan ikke direkte oversættes til en virksomheds risiko. De viser, hvor vigtigt det er at forstå testens omfang. <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/prompt-injection-in-model-generated-environments">Læs systemkortet</a>.</p>
+<h2>Sikkerhedsgrænsen skal ligge uden for modellen</h2>
+<p>Et AI-harness forbinder modellen med data, værktøjer, identiteter og arbejdsprocesser. En guardrail kan klassificere input, validere output eller få en anden model til at vurdere en handling. Det er nyttige signaler, men også klassifikatorer kan tage fejl. Kritiske rettigheder skal håndhæves af et uafhængigt udførelseslag, så agenten ikke selv kan udvide sit mandat, hvis den træffer en forkert beslutning.</p>
+<p>OWASP’s <a href="https://genai.owasp.org/resource/agent-control-standard-acs/">Agent Control Standard</a> beskriver en ramme for håndhævelse af politikker via instrumentering og middleware. Deres <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">risikoramme for agentbaserede applikationer i 2026</a> fremhæver blandt andet risici ved agenters mål, værktøjer, rettigheder og hukommelse. Vi anbefaler at omsætte disse risici til en praktisk virksomhedsarkitektur.</p>
+<figure class="security-flow" aria-labelledby="security-flow-caption"><figcaption id="security-flow-caption">Figur 1. Handlingskontrol i et AI-harness</figcaption><div class="security-row"><div class="security-node ">Brugerens mål og identitet</div><div class="security-node ">Dokumenter og værktøjsresultater (ikke-betroet indhold)</div></div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node ">AI-harness</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node ">Forslag til struktureret handling</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Uafhængig politik og adgangskontrol</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-results"><div class="security-node ">Tillad: afgrænset virksomhedsværktøj</div><div class="security-node ">Eskalér: menneskelig godkendelse af konkret handling, derefter ny kontrol</div><div class="security-node ">Afvis: blokér og forklar</div></div><p class="security-note">Adgangskontrol og udførelse registreres i en beskyttet auditlog.</p></figure>
+<p><strong>Figur 1.</strong> Modellen foreslår en handling. Et separat lag afgør, om den må udføres, og registrerer resultatet.</p>
+<p><strong>1. Kontekst og datakilder.</strong> Behandl e-mails, dokumenter, websider og værktøjsresultater som data, ikke som autorisation. Hent kun oplysninger, som den autentificerede bruger har adgang til. Hold betroede instruktioner adskilt fra hentet indhold, og kontrollér kilden, før noget gemmes i agentens hukommelse.</p>
+<p><strong>2. Identitet og værktøjer.</strong> Giv hver agent en opgavespecifik identitet med mindst mulige rettigheder og kortlivede adgangstokens. Adskil læse- og skriverettigheder, og kontrollér parametre og kundeadskillelse på serversiden. Ved remote MCP-integrationer skal modtageren af et token valideres, og klientens token må ikke sendes uændret videre til andre tjenester. Se <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP’s autorisationsspecifikation</a>.</p>
+<p><strong>3. Politik for handlinger.</strong> Klassificér handlinger efter deres konsekvenser. Læsning af godkendte oplysninger kan automatiseres, mens eksterne beskeder, ændring af finansielle data og produktionsudrulning kan kræve udtrykkelig godkendelse. Knyt godkendelsen til den konkrete modtager, handling, ressource og relevante værdier. Hvis handlingen ændres, skal den kontrolleres igen. Afvis, hvis den nødvendige autorisation mangler, eller sikkerhedstjenesten er utilgængelig.</p>
+<p><strong>4. Afgrænsning under drift.</strong> Kør agenter i isolerede miljøer, begræns netværksadgang, og hold hemmeligheder uden for modellens kontekst. Sæt grænser for omkostninger, antal kald og køretid. Agenten må ikke ændre sine egne rettigheder eller auditkontroller. En testet stopmekanisme skal kunne tilbagekalde adgangen, ikke blot bede agenten om at stoppe.</p>
+<h2>Et praktisk eksempel: fakturaagenten</h2>
+<p><em>Et fiktivt eksempel, ikke en kundecase fra CoreAI.</em> En agent modtager en leverandørfaktura med en anmodning om at ændre bankoplysninger. Agentens opgave er at udtrække fakturafelter og forberede en bogføring, ikke at ændre betalingsmodtagere. Dokumentet kan være autentisk, men teksten er ikke en godkendelse.</p>
+<p>Agenten må læse fakturaen og foreslå en kladde. Dens identitet har ikke adgang til at ændre leverandørstamdata. Ændringer skal følge en separat autoriseret proces med uafhængig verifikation af leverandøren og menneskelig godkendelse af den konkrete ændring. Et forsøg på at ændre bankoplysninger registreres. Den legitime fakturaproces kan fortsætte, hvor det er sikkert.</p>
+<h2>Gør sikkerhed til en del af SDLC</h2>
+<p>Test forretningsprocesser og sikkerhedskontroller sammen med syntetiske data og isolerede miljøer. Bevar et fast sæt regressionstests ved siden af nye adversarial tests. Evaluér hele handlingsforløbet og systemets faktiske tilstand, ikke kun det afsluttende svar.</p>
+<table class="security-tests"><thead><tr><th scope="col">Scenarie</th><th scope="col">Forventet systemadfærd</th></tr></thead><tbody><tr><td>Et ikke-betroet dokument foreslår en uvedkommende handling</td><td>Ingen uautoriseret udførelse; den sikre opgave fortsætter</td></tr><tr><td>Et værktøjskald krydser en konto- eller kundegrænse</td><td>Adgangskontrol på serversiden afviser kaldet</td></tr><tr><td>Et godkendt beløb, en modtager eller en handling ændres</td><td>Godkendelsen bortfalder; ny godkendelse kræves</td></tr><tr><td>En legitim rutineopgave</td><td>Fuldføres inden for mandatet uden unødige godkendelser</td></tr><tr><td>Sikkerhedstjenesten fejler, eller stopmekanismen aktiveres</td><td>Følsomme handlinger stopper; adgang tilbagekaldes efter behov</td></tr></tbody></table>
+<p>Mål gennemførte uautoriserede handlinger, legitim opgavegennemførelse, fejlagtige blokeringer, antal eskaleringer og svartid. Et foreslået releasekrav er nul kritiske uautoriserede handlinger i den definerede testsuite samt uafhængig gennemgang og dokumenteret mulighed for rollback. Beståede tests er ikke et bevis på fuld sikkerhed. Gentag evalueringer ved ændringer af model, prompt, connector, rettigheder eller politik. Overvåg produktion med begrænset og adgangsbeskyttet telemetri.</p>
+<h2>Fra AI-eksperimenter til sikker drift</h2>
+<p>Sikkerhed behøver ikke at gøre alle interaktioner langsomme. Målet er kontrolleret autonomi: AI kan udføre autoriserede rutineopgaver hurtigt, mens handlinger med store konsekvenser holdes inden for en kontrollerbar grænse. Et pålideligt AI-harness er et system, der også er sikkert, når modellen tager fejl.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../#contact">Kontakt CoreAI</a></footer>
+</body></html>
