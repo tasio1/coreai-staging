@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The right number for the wrong asset: master data for AI agents | CoreAI</title>
+<meta name="description" content="An identity-first AI harness: resolve business entities, govern access and freshness, then calculate reliable KPIs. A practical master data architecture for AI agents.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/blog/master-data-context-ai-agents.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/master-data-context-ai-agents.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/master-data-context-ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/master-data-context-ai-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The right number for the wrong asset: why AI agents need master data">
+<meta property="og:description" content="An identity-first AI harness: resolve business entities, govern access and freshness, then calculate reliable KPIs. A practical master data architecture for AI agents.">
+<meta property="og:url" content="https://www.coreai.dk/blog/master-data-context-ai-agents.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://www.coreai.dk/assets/master-data-context-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hand aligns a chartreuse stencil over one of two nearly identical solar-panel identity cards; their punched holes distinguish them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.coreai.dk/assets/master-data-context-share.jpg">
+<meta name="twitter:image:alt" content="A hand aligns a chartreuse stencil over one of two nearly identical solar-panel identity cards; their punched holes distinguish them.">
+<meta property="article:published_time" content="2026-12-26">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../da/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The right number for the wrong asset: why AI agents need master data","description":"An identity-first AI harness: resolve business entities, govern access and freshness, then calculate reliable KPIs. A practical master data architecture for AI agents.","inLanguage":"en","datePublished":"2026-12-26","mainEntityOfPage":"https://www.coreai.dk/blog/master-data-context-ai-agents.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"},"image":"https://www.coreai.dk/assets/master-data-context-share.jpg"}</script>
+<style>
+.security-hero-image{display:block;width:100%;height:auto;margin-top:1.75rem;border:1px solid var(--rule)}
+.security-flow{margin:1.55rem 0 1.8rem;padding:clamp(.65rem,2.4vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.4;font-size:1rem}
+.security-flow figcaption{font-weight:720;margin-bottom:1rem}
+.security-node{padding:.75rem;text-align:center;background:var(--paper);border:1px solid var(--rule);overflow-wrap:anywhere;min-width:0}
+.security-gate{background:var(--accent);border:2px solid var(--ink);font-weight:750}
+.security-arrow{text-align:center;padding:.3rem 0;font-size:1.15rem;line-height:1}
+.mdm-split,.mdm-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
+.mdm-split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.mdm-edge{font-size:.87rem;font-weight:650;text-align:center;padding:.55rem .2rem .3rem;overflow-wrap:anywhere}
+.mdm-primary,.mdm-branch{min-width:0}
+.mdm-branch .security-node{border-style:dashed}
+.mdm-results .mdm-branch:first-child .security-node{border-style:solid;font-weight:700}
+.security-note{margin-top:.8rem!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.blog-copy code{overflow-wrap:anywhere}
+@media(max-width:525px){.security-flow{font-size:.9rem}.security-node{padding:.5rem}.mdm-split,.mdm-results{gap:.35rem}.mdm-edge{font-size:.79rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI home"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Main menu"><a href="./" hreflang="en">Blog</a><a href="../da/blog/master-data-context-ai-agents.html" hreflang="da" lang="da">Læs på dansk</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="en">← All articles</a>
+    <p class="blog-kicker"><span>AI architecture</span> Taras Tsarenko</p>
+    <h1>The right number for the wrong asset: why AI agents need master data</h1>
+    <p class="blog-lede">An AI agent cannot reason its way out of a mistaken asset identity. Give it a reliable context layer before asking it to explain the business.</p>
+    <picture>
+      <source media="(max-width: 600px) and (max-resolution: 2dppx)" srcset="../assets/master-data-context-mobile.png">
+      <img class="security-hero-image" src="../assets/master-data-context-hero.png" width="1536" height="1024" alt="A hand aligns a chartreuse stencil over one of two nearly identical solar-panel identity cards; their punched holes distinguish them." fetchpriority="high">
+    </picture>
+  </header>
+  <div class="blog-copy">
+<p>In a <strong>fictional scenario</strong>, an AI assistant tells an operations team that a solar plant produced 16% less electricity than expected. Its arithmetic is perfect. Its conclusion is wrong.</p>
+<p>Plant A produced 84 MWh in a given reporting period. The assistant used a 100 MWh baseline from another plant with a similar name: (84 − 100) / 100 = −16%. Plant A's correct baseline for the same period was 80 MWh. The actual variance was therefore <strong>+5%</strong>, not −16%. Neither figure, by itself, explains the cause of the variance.</p>
+<p>This is not a failure of reasoning effort. It is a failure to identify the business object being reasoned about. Giving the model more documents or a larger context window can make that mistake harder to spot.</p>
+<h2>Identity is a context problem</h2>
+<p>In the public abstract of <a href="https://www.gartner.com/en/documents/8011469">How Master Data Management Boosts the Context Layer for AI Agents</a>, published on 17 June 2026, Gartner analyst Stephen Kennedy identifies unreliable master data as a problem for agent context and recommends integrating master data management (MDM) into that layer. The full report is not publicly available; the architecture below is our own design recommendation.</p>
+<p>MDM reconciles important entities such as assets, customers, suppliers and products across business systems. Microsoft describes how <a href="https://learn.microsoft.com/en-us/purview/data-governance-master-data-management">MDM integrations with Microsoft Purview</a> can standardize records into authoritative golden records and publish their metadata into a data catalogue. Microsoft is moving these governance capabilities to Fabric; the pattern is the relevant point, not a recommendation to deploy Purview Unified Catalog. That pattern predates agentic AI. Agents make the consequences of getting it wrong more visible, because they can act on the resulting interpretation.</p>
+<p>A golden asset record might contain a stable asset ID, legal entity, aliases from different source systems, technology, nominal capacity, time zone and effective dates. It should not be confused with a measurement or prediction: actual generation belongs in the operational data source; the approved baseline belongs in the planning data source. Master data identifies how those records belong together.</p>
+<h2>Resolve first, retrieve second</h2>
+<p>An AI harness should treat entity resolution as a prerequisite to entity-specific retrieval and computation. Retrieval-augmented generation (RAG) remains useful for finding relevant reports and maintenance notes. But semantic similarity alone does not establish that two records refer to the same asset.</p>
+<p>We recommend three bounded, read-only tools:</p>
+<ul>
+<li><code>resolve_asset(reference, as_of)</code>: checks trusted source IDs and governed aliases, returning one authorized canonical ID and mapping version, or an explicit ambiguous/not-found result. Fuzzy matching can propose candidates; it must not silently choose an uncertain identity.</li>
+<li><code>get_asset_master(asset_id, as_of)</code>: returns the attributes and validity of that entity for the relevant date, with provenance and freshness indicators.</li>
+<li><code>get_asset_kpi(asset_id, period, metric)</code>: computes or retrieves a KPI using approved units, time boundaries, definition and baseline version. It returns evidence or a clear unavailable/stale status rather than inventing a substitute.</li>
+</ul>
+<p>Restrict document retrieval to the resolved entity and the caller's authorized scope. Validate access again when a tool reads data; knowing an asset ID does not grant permission to see it. For remote tools using MCP authorization, the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">July 2026 protocol specification</a> requires protected servers to validate tokens intended for their own resources. Entity-level access policy is still the application's responsibility.</p>
+<figure class="security-flow" aria-labelledby="mdm-flow-caption"><figcaption id="mdm-flow-caption">Identity-first AI harness</figcaption><div class="security-node">User question</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Resolve identity within authorized scope</div><div class="mdm-split"><div class="mdm-primary"><div class="mdm-edge">Unique canonical ID <span aria-hidden="true">↓</span></div><div class="security-node security-gate">Recheck entity and source access</div></div><div class="mdm-branch"><div class="mdm-edge">Ambiguous or unknown</div><div class="security-node">Clarify or escalate to data steward</div></div></div><div class="mdm-split"><div class="mdm-primary"><div class="mdm-edge">Authorized <span aria-hidden="true">↓</span></div><div class="security-node">Retrieve and compute a governed KPI</div></div><div class="mdm-branch"><div class="mdm-edge">Denied</div><div class="security-node">Reject</div></div></div><div class="mdm-results"><div class="mdm-branch"><div class="mdm-edge">Approved, fresh and comparable</div><div class="security-node">Answer with evidence</div></div><div class="mdm-branch"><div class="mdm-edge">Stale, incompatible or unavailable</div><div class="security-node">Reject</div></div></div><p class="security-note">Resolution, access check and retrieval/computation contribute to: <strong>Minimal audit evidence</strong>.</p></figure>
+<p><strong>Figure 1.</strong> Resolve entities within the caller's authorized scope, recheck access on data reads, then retrieve and calculate using approved definitions, period boundaries, baselines and freshness limits. RAG documents are optional supporting context after the entity is resolved.</p>
+<h2>Make context observable</h2>
+<p>Store enough evidence to reconstruct an answer: resolved ID, mapping and effective date, metric definition and baseline version, data timestamp, source references and tool result status. Log only the necessary information; do not turn an audit log into a second uncontrolled data store. Define freshness limits per source, and invalidate cached context when identity mappings, relevant access rights or data versions change.</p>
+<p>If a plant has changed name, an asset has been sold, or two systems disagree on its capacity, the harness must distinguish the historical entity from its current representation. When evidence cannot settle the question within policy, ask for clarification or route it to a data steward.</p>
+<h2>Evaluate identity before celebrating answer quality</h2>
+<p>Build a frozen set of representative tasks: duplicate names, renamed assets, obsolete IDs, mismatched reporting periods, inconsistent units, stale baselines and unauthorized entities. Include both resolvable tasks and ones that should be refused or clarified.</p>
+<p>Compare the existing agent with an identity-first harness using the same model and test set. Measure exact entity-resolution accuracy, incorrect confident matches, appropriate clarification, end-to-end KPI correctness and latency. Treat unauthorized data disclosure as a critical failure in the defined release suite. A good score on arithmetic cannot compensate for a wrong entity.</p>
+<p>Start with one business domain and one high-value workflow. If an agent cannot prove which asset, customer or supplier it is talking about, it should not be allowed to confidently explain the numbers. Better reasoning starts with better identity.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · Copenhagen</span><a href="../#contact">Contact CoreAI</a></footer>
+</body></html>

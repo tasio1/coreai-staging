@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Det rigtige tal for det forkerte anlæg: masterdata for AI-agenter | CoreAI</title>
+<meta name="description" content="Sådan kan et AI-harness identificere forretningsenheder, kontrollere adgang og aktualitet og beregne pålidelige nøgletal med masterdata.">
+<meta name="theme-color" content="#F4F4F0">
+<link rel="canonical" href="https://www.coreai.dk/da/blog/master-data-context-ai-agents.html">
+<link rel="alternate" hreflang="en" href="https://www.coreai.dk/blog/master-data-context-ai-agents.html">
+<link rel="alternate" hreflang="da" href="https://www.coreai.dk/da/blog/master-data-context-ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://www.coreai.dk/blog/master-data-context-ai-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Det rigtige tal for det forkerte anlæg: derfor har AI-agenter brug for masterdata">
+<meta property="og:description" content="Sådan kan et AI-harness identificere forretningsenheder, kontrollere adgang og aktualitet og beregne pålidelige nøgletal med masterdata.">
+<meta property="og:url" content="https://www.coreai.dk/da/blog/master-data-context-ai-agents.html">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://www.coreai.dk/assets/master-data-context-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="En hånd placerer en limegrøn skabelon over ét af to næsten identiske kort med solpaneler; hullernes placering adskiller dem.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.coreai.dk/assets/master-data-context-share.jpg">
+<meta name="twitter:image:alt" content="En hånd placerer en limegrøn skabelon over ét af to næsten identiske kort med solpaneler; hullernes placering adskiller dem.">
+<meta property="article:published_time" content="2026-12-26">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Det rigtige tal for det forkerte anlæg: derfor har AI-agenter brug for masterdata","description":"Sådan kan et AI-harness identificere forretningsenheder, kontrollere adgang og aktualitet og beregne pålidelige nøgletal med masterdata.","inLanguage":"da","datePublished":"2026-12-26","mainEntityOfPage":"https://www.coreai.dk/da/blog/master-data-context-ai-agents.html","author":{"@type":"Person","name":"Taras Tsarenko"},"publisher":{"@type":"Organization","name":"CoreAI","url":"https://www.coreai.dk/"},"image":"https://www.coreai.dk/assets/master-data-context-share.jpg"}</script>
+<style>
+.security-hero-image{display:block;width:100%;height:auto;margin-top:1.75rem;border:1px solid var(--rule)}
+.security-flow{margin:1.55rem 0 1.8rem;padding:clamp(.65rem,2.4vw,1.3rem);background:var(--white);border:1px solid var(--rule);line-height:1.4;font-size:1rem}
+.security-flow figcaption{font-weight:720;margin-bottom:1rem}
+.security-node{padding:.75rem;text-align:center;background:var(--paper);border:1px solid var(--rule);overflow-wrap:anywhere;min-width:0}
+.security-gate{background:var(--accent);border:2px solid var(--ink);font-weight:750}
+.security-arrow{text-align:center;padding:.3rem 0;font-size:1.15rem;line-height:1}
+.mdm-split,.mdm-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:start}
+.mdm-split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.mdm-edge{font-size:.87rem;font-weight:650;text-align:center;padding:.55rem .2rem .3rem;overflow-wrap:anywhere}
+.mdm-primary,.mdm-branch{min-width:0}
+.mdm-branch .security-node{border-style:dashed}
+.mdm-results .mdm-branch:first-child .security-node{border-style:solid;font-weight:700}
+.security-note{margin-top:.8rem!important;border-inline-start:4px solid var(--ink);padding:.7rem;background:var(--paper);font-size:.92em;overflow-wrap:anywhere}
+.blog-copy code{overflow-wrap:anywhere}
+@media(max-width:525px){.security-flow{font-size:.9rem}.security-node{padding:.5rem}.mdm-split,.mdm-results{gap:.35rem}.mdm-edge{font-size:.79rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="blog-page">
+<a class="skip" href="#content">Gå til indhold</a>
+<header class="blog-header"><div class="blog-shell blog-header-inner">
+<a class="blog-brand" href="../" aria-label="CoreAI, forside"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7" height="7" fill="currentColor"/><rect x="9" width="7" height="7" fill="currentColor"/><rect y="9" width="7" height="7" fill="currentColor"/><rect x="9" y="9" width="7" height="7" fill="#C9F227" stroke="#111"/></svg>CoreAI</a>
+<nav aria-label="Hovedmenu"><a href="./" hreflang="da">Blog</a><a href="../../blog/master-data-context-ai-agents.html" hreflang="en" lang="en">Read in English</a></nav>
+</div></header>
+<main id="content" class="blog-shell">
+<article>
+  <header class="blog-hero blog-article-hero">
+    <a class="blog-back" href="./" hreflang="da">← Alle artikler</a>
+    <p class="blog-kicker"><span>AI-arkitektur</span> Taras Tsarenko</p>
+    <h1>Det rigtige tal for det forkerte anlæg: derfor har AI-agenter brug for masterdata</h1>
+    <p class="blog-lede">En AI-agent kan ikke tænke sig ud af en forkert identifikation. Giv den et pålideligt kontekstlag, før den skal forklare forretningens resultater.</p>
+    <picture>
+      <source media="(max-width: 600px) and (max-resolution: 2dppx)" srcset="../../assets/master-data-context-mobile.png">
+      <img class="security-hero-image" src="../../assets/master-data-context-hero.png" width="1536" height="1024" alt="En hånd placerer en limegrøn skabelon over ét af to næsten identiske kort med solpaneler; hullernes placering adskiller dem." fetchpriority="high">
+    </picture>
+  </header>
+  <div class="blog-copy">
+<p>I et <strong>fiktivt scenarie</strong> fortæller en AI-assistent driftsafdelingen, at et solcelleanlæg har produceret 16 % mindre strøm end forventet. Regnestykket er korrekt. Konklusionen er forkert.</p>
+<p>Anlæg A har produceret 84 MWh i en given rapporteringsperiode. Assistenten anvender en forventet produktion på 100 MWh fra et andet anlæg med et lignende navn: (84 − 100) / 100 = −16 %. For anlæg A var den korrekte forventning for samme periode 80 MWh. Den faktiske afvigelse var derfor <strong>+5 %</strong>, ikke −16 %. Ingen af tallene forklarer i sig selv årsagen til afvigelsen.</p>
+<p>Problemet skyldes ikke, at modellen analyserede for lidt. Den identificerede den forkerte forretningsenhed. Flere dokumenter eller et større kontekstvindue kan gøre den fejl sværere at opdage.</p>
+<h2>Identitet er en del af konteksten</h2>
+<p>I det offentlige resumé af <a href="https://www.gartner.com/en/documents/8011469">How Master Data Management Boosts the Context Layer for AI Agents</a>, udgivet 17. juni 2026, peger Gartner-analytiker Stephen Kennedy på upålidelige masterdata som et problem for AI-agenters kontekst og anbefaler at integrere master data management (MDM) i kontekstlaget. Den fulde rapport er ikke offentligt tilgængelig; arkitekturen nedenfor er vores eget designforslag.</p>
+<p>MDM samler og afstemmer oplysninger om centrale forretningsenheder som anlæg, kunder, leverandører og produkter på tværs af systemer. Microsoft beskriver, hvordan <a href="https://learn.microsoft.com/en-us/purview/data-governance-master-data-management">MDM-integrationer med Microsoft Purview</a> kan standardisere oplysninger til autoritative masterdata, såkaldte golden records, og publicere deres metadata i et datakatalog. Microsoft flytter disse data governance-funktioner til Fabric; det relevante er arkitekturmønstret, ikke en anbefaling om at tage Purview Unified Catalog i brug. Metoden er ikke ny, men AI-agenter gør konsekvenserne af forkerte data tydeligere, fordi de kan handle på baggrund af deres fortolkning.</p>
+<p>En autoritativ anlægspost kan indeholde et stabilt anlægs-ID, juridisk enhed, alternative navne og system-ID'er, teknologi, nominel kapacitet, tidszone og gyldighedsdatoer. Den skal ikke forveksles med målinger eller prognoser: den faktiske produktion findes i driftsdata, mens den godkendte forventning findes i planlægningsdata. Masterdata viser, hvordan disse oplysninger hører sammen.</p>
+<h2>Identificér først, hent data bagefter</h2>
+<p>Et AI-harness bør kræve en entydig identifikation af enheden, før det henter specifikke data eller beregner nøgletal. Retrieval-augmented generation (RAG) er fortsat nyttig til at finde rapporter og vedligeholdelsesnoter. Men semantisk lighed er ikke i sig selv bevis for, at to dataposter handler om det samme anlæg.</p>
+<p>Vi anbefaler tre værktøjer med afgrænset læseadgang:</p>
+<ul>
+<li><code>resolve_asset(reference, as_of)</code>: kontrollerer betroede system-ID'er og godkendte alternative navne. Returnerer ét entydigt ID, som brugeren har adgang til, og versionen af koblingen, eller en tydelig besked om, at enheden er ukendt eller tvetydig. Fuzzy matching kan foreslå kandidater, men må ikke vælge en usikker identitet uden at gøre opmærksom på det.</li>
+<li><code>get_asset_master(asset_id, as_of)</code>: henter anlæggets attributter og gyldighed på den relevante dato med kilder og oplysninger om aktualitet.</li>
+<li><code>get_asset_kpi(asset_id, period, metric)</code>: beregner eller henter et nøgletal med godkendte måleenheder, periodegrænser, definition og version af forventningen. Hvis data er utilgængelige eller forældede, skal værktøjet sige det tydeligt frem for at opfinde en erstatning.</li>
+</ul>
+<p>Dokumentsøgningen afgrænses til den identificerede enhed og de data, brugeren har ret til at se. Adgangen kontrolleres igen, når værktøjet henter oplysningerne. Et kendt anlægs-ID giver ikke automatisk adgang. Ved brug af eksterne værktøjer med MCP-autorisation kræver <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">protokolspecifikationen fra juli 2026</a>, at beskyttede servere validerer tokens, der er udstedt til netop deres egne ressourcer. Adgangspolitikken for de enkelte forretningsenheder er stadig applikationens ansvar.</p>
+<figure class="security-flow" aria-labelledby="mdm-flow-caption"><figcaption id="mdm-flow-caption">AI-harness med identitetskontrol først</figcaption><div class="security-node">Brugerens spørgsmål</div><div class="security-arrow" aria-hidden="true">↓</div><div class="security-node security-gate">Identificér enheden inden for adgangsrammen</div><div class="mdm-split"><div class="mdm-primary"><div class="mdm-edge">Entydigt ID <span aria-hidden="true">↓</span></div><div class="security-node security-gate">Kontrollér enheds- og kildeadgang igen</div></div><div class="mdm-branch"><div class="mdm-edge">Tvetydig eller ukendt</div><div class="security-node">Afklar eller send til dataansvarlig</div></div></div><div class="mdm-split"><div class="mdm-primary"><div class="mdm-edge">Tilladt <span aria-hidden="true">↓</span></div><div class="security-node">Hent data og beregn et godkendt nøgletal</div></div><div class="mdm-branch"><div class="mdm-edge">Afvist</div><div class="security-node">Afvis</div></div></div><div class="mdm-results"><div class="mdm-branch"><div class="mdm-edge">Godkendte, aktuelle og sammenlignelige data</div><div class="security-node">Svar med dokumentation</div></div><div class="mdm-branch"><div class="mdm-edge">Forældede, uforenelige eller utilgængelige data</div><div class="security-node">Afvis</div></div></div><p class="security-note">Identifikation, adgangskontrol samt datahentning og beregning bidrager til: <strong>Minimalt revisionsspor</strong>.</p></figure>
+<p><strong>Figur 1.</strong> Identificér enheden inden for brugerens adgangsramme, kontrollér adgang igen ved datalæsning, og hent og beregn derefter data med godkendte definitioner, periodegrænser, forventninger og aktualitetskrav. RAG-dokumenter kan supplere konteksten efter identifikation.</p>
+<h2>Gør konteksten sporbar</h2>
+<p>Registrér de oplysninger, der er nødvendige for at genskabe et svar: det valgte ID, koblingens version og gyldighedsdato, nøgletallets definition, versionen af forventningen, dataenes tidsstempel, kilder og værktøjernes resultatstatus. Log kun det nødvendige; et revisionsspor må ikke blive et ekstra, ukontrolleret datalager. Definér grænser for, hvor gamle data må være, og invalidér cachelagret kontekst, når identitetskoblinger, relevante adgangsrettigheder eller dataversioner ændres.</p>
+<p>Hvis et anlæg har skiftet navn, er blevet solgt, eller to systemer er uenige om kapaciteten, skal systemet kunne skelne den historiske enhed fra dens nuværende repræsentation. Kan spørgsmålet ikke afklares inden for de fastlagte rammer, skal agenten spørge brugeren eller sende sagen til den dataansvarlige.</p>
+<h2>Evaluer identiteten, før du måler svarenes kvalitet</h2>
+<p>Opbyg et fast testsæt af repræsentative opgaver: ens navne, omdøbte anlæg, forældede ID'er, forskellige rapporteringsperioder, uens måleenheder, forældede forventningstal og enheder uden adgangstilladelse. Medtag både opgaver, der kan løses, og opgaver, der kræver afvisning eller afklaring.</p>
+<p>Sammenlign den eksisterende agent med et harness, hvor identitetskontrol kommer først, med samme model og testsæt. Mål præcis identifikation, fejlagtige matches uden forbehold, hensigtsmæssige afklaringer, korrekte nøgletal fra start til slut og svartid. Uautoriseret videregivelse af data bør være en kritisk fejl i den definerede testsuite. Et korrekt regnestykke kompenserer ikke for en forkert enhed.</p>
+<p>Begynd med ét forretningsområde og én vigtig arbejdsproces. Kan agenten ikke dokumentere, hvilket anlæg, hvilken kunde eller hvilken leverandør den taler om, skal den heller ikke udtale sig sikkert om resultaterne. Bedre analyser begynder med en korrekt identitet.</p>
+  </div>
+</article>
+</main>
+<footer class="blog-shell blog-footer"><span>CoreAI · København</span><a href="../#contact">Kontakt CoreAI</a></footer>
+</body></html>
